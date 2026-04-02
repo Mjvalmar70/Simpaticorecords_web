@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
 
   if (error) {
     console.error("Resend error:", error);
-    return NextResponse.json({ error: "Failed to send", detail: error }, { status: 500 });
+    return NextResponse.json({ error: "Failed to send" }, { status: 500 });
   }
 
   return NextResponse.json({ ok: true });

@@ -6,8 +6,9 @@
 - **Styling:** Tailwind CSS
 - **Animations:** Framer Motion
 - **Fonts:** Playfair Display (títulos) + DM Sans (cuerpo, labels, botones)
+- **Email:** Resend (transactional + audience)
 - **Repo:** https://github.com/Mjvalmar70/Simpaticorecords_web
-- **Deploy:** Vercel (en proceso — env vars pendientes de configurar)
+- **Deploy:** Vercel ✓ (live)
 
 ---
 
@@ -40,16 +41,38 @@ Accent gold: #C8A96E
 
 ```
 /                          → Home (hero + featured collection + grid 6 colecciones)
+/archive                   → Índice editorial con 4 secciones (Collections, Styles, Moods, Tapes)
 /collections               → Grid completo de colecciones (desde Sanity)
 /collections/[slug]        → Detalle de colección con embed Spotify
 /moods                     → Grid de moods (desde Sanity)
 /moods/[slug]              → Detalle de mood con embed Spotify
-/styles                    → Grid de 18 estilos (desde Sanity) ✓
-/styles/[slug]             → Detalle de estilo con embed Spotify ✓
-/tapes                     → Placeholder (contenido futuro)
+/styles                    → Grid de 18 estilos (desde Sanity)
+/styles/[slug]             → Detalle de estilo con embed Spotify
+/tapes                     → Physical archive + contact form (→ /api/contact)
+/drops                     → Header + newsletter signup (→ /api/subscribe tag:drops)
+/merch                     → Header + waitlist signup (→ /api/subscribe tag:merch-waitlist)
 /about                     → About page
 /studio                    → Sanity Studio
 ```
+
+---
+
+## API Routes
+
+### `/api/subscribe` — POST
+Añade email a audiencia Resend + envía notificación interna.
+```json
+{ "email": "...", "tag": "drops | merch-waitlist" }
+```
+
+### `/api/contact` — POST
+Envía email de notificación interna con datos del formulario de tapes.
+```json
+{ "name": "...", "email": "...", "what": "...", "memory": "..." }
+```
+
+**Sender:** `Simpático Records <onboarding@resend.dev>` (temporal hasta verificar dominio)
+**Recipient:** `mjvalmar70@gmail.com`
 
 ---
 
@@ -72,7 +95,7 @@ Accent gold: #C8A96E
 | title | string | |
 | slug | slug | |
 | shortDescription | text | |
-| spotifyUrl | url | **Pendiente de añadir en Sanity** |
+| spotifyUrl | url | ✓ |
 | embedCode | text | |
 
 ### style
@@ -81,15 +104,15 @@ Accent gold: #C8A96E
 | title | string | |
 | slug | slug | |
 | shortDescription | text | |
-| spotifyUrl | url | ✓ Añadido en todos |
+| spotifyUrl | url | ✓ |
 | embedCode | text | |
 
 ---
 
 ## Contenido en Sanity
 
-### Collections (18) ✓ Completo
-2025, 2024, 2023, 2022, 2021, 2020 (featured), 2019, 2018, 2017, 2016, 2015, 2014, 2013, 2012, 2011, 2008, 2007, 2005
+### Collections (21) ✓ Completo
+2025, 2024, 2023, 2022, 2021, 2020 (featured), 2019, 2018, 2017, 2016, 2015, 2014, 2013, 2012, 2011, 2010, 2009, 2008, 2007, 2006, 2005
 
 ### Moods (7) ✓ Completo
 | Slug | Título | Spotify URL |
@@ -131,7 +154,7 @@ Accent gold: #C8A96E
 Todas las imágenes son locales en `/public/images/`:
 
 ```
-/public/images/collections/   → {year}.png  (2005–2025)
+/public/images/collections/   → {year}.png  (2005–2025, todos los años)
 /public/images/moods/         → {slug}.png  (7 moods)
 /public/images/styles/        → {slug}.png  (18 estilos)
 ```
@@ -168,7 +191,7 @@ Las imágenes se asignan en código por slug/año — no se suben a Sanity.
 ## Utilidades — `src/lib/data.ts`
 
 - `toEmbedUrl(url)` — convierte URL de Spotify a embed URL
-- `gradientBySlug` — mapa de gradientes oscuros por slug de colección
+- `gradientBySlug` — mapa de gradientes oscuros por slug de colección (2005–2025)
 - Interfaces: `Collection`, `Mood`, `Style`
 - Constantes: `SPOTIFY_PLACEHOLDER`, `SPOTIFY_EMBED_PLACEHOLDER`, `MANIFESTO`
 
@@ -176,12 +199,10 @@ Las imágenes se asignan en código por slug/año — no se suben a Sanity.
 
 ## Pendiente
 
-- [x] Añadir Spotify URLs a los 7 **Moods** en Sanity ✓
-- [x] Añadir Spotify URLs a las 18 **Collections** en Sanity ✓
-- [ ] Terminar deploy en **Vercel** (configurar env vars: PROJECT_ID, DATASET, API_VERSION)
-- [ ] Contenido para **Tapes** (cassettes y CDs históricos)
-- [ ] **Merch** (cuando haya contenido)
-- [ ] Página **About**
+- [ ] Verificar dominio `simpaticorecords.com` en Resend (para usar como sender en producción)
+- [ ] Añadir Spotify URLs a las colecciones en Sanity (actualmente usan placeholder)
+- [ ] Contenido real para /tapes (cassettes y CDs históricos)
+- [ ] Contenido real para /merch (cuando haya producto)
 
 ---
 
@@ -206,9 +227,11 @@ vercel --prod
 - Branch principal: `main`
 - Checkpoint pre-refactor UX: `ed0d414`
 
-## Vercel — Variables de entorno necesarias
+## Vercel — Variables de entorno
 ```
 NEXT_PUBLIC_SANITY_PROJECT_ID = zjswviqf
 NEXT_PUBLIC_SANITY_DATASET    = production
 NEXT_PUBLIC_SANITY_API_VERSION = 2024-01-01
+RESEND_API_KEY                = (solo en Vercel — nunca en el repo)
+RESEND_AUDIENCE_ID            = 323783cc-ac1a-4235-8849-3c96513ac738
 ```
