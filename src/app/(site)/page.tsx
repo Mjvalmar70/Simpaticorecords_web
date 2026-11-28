@@ -1,19 +1,11 @@
 import Link from "next/link";
-import Shelf from "@/components/Shelf";
+import HomeShelf from "@/components/HomeShelf";
 import { MOODS, STYLES, YEARS } from "@/lib/archive";
 
 export default function HomePage() {
   return (
     <>
-      <section className="wrap hero">
-        <h1 className="big">One label.<br />Not records.</h1>
-        <p>
-          <b>Simpático Records doesn&apos;t release records. It builds an archive.</b> Every year since 2005, one
-          compilation: the songs that sounded right. Before that, tapes and CDs, still being found. Pull a year off the shelf.
-        </p>
-      </section>
-
-      <Shelf years={YEARS} />
+      <HomeShelf years={YEARS} />
 
       <section className="wrap index">
         <div>

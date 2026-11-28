@@ -12,7 +12,7 @@ export default function ArchivePage() {
   return (
     <section className="wrap page">
       <h1 className="big">The archive</h1>
-      <p className="lede"><b>{all.length} years, {songs} songs, about {hours} hours.</b> One compilation a year since 2005, each one titled the same way: the best of that year, by simpaticorecords.</p>
+      <p className="lede"><b>{all.length} years, {songs} songs, about {hours} hours.</b> On Spotify since 2005, one compilation a year, each titled the same way: the best of that year, by simpaticorecords. Before that, tapes and CDs.</p>
       <div className="grid">
         {all.map((r, i) => (
           <Link key={r.year} href={`/collections/${yearSlug(r.year)}`}>

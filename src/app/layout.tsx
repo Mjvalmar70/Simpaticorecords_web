@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://simpaticorecords.com"),
   title: { default: "Simpático Records — One label. Not records.", template: "%s — Simpático Records" },
   description:
-    "Simpático Records doesn't release records. It builds an archive: every year since 2005, one compilation of the songs that sounded right. Before that, tapes.",
+    "Simpático Records doesn't release records. It builds an archive: every year since the early eighties, one compilation of the songs that sounded best. First tapes, then CDs, now Spotify.",
   openGraph: {
     title: "Simpático Records",
     description: "One label. Not records. Twenty-one years of compilations, on one shelf.",

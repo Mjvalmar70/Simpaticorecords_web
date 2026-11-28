@@ -10,27 +10,29 @@ export function spectrumColor(year: number) {
   return `oklch(${L} 0.115 ${h})`;
 }
 
-/** Grooves: every song is a ring, as wide as it is long, track 1 at the edge. */
+/** Grooves: black vinyl. Only the gaps between songs are drawn, in the order they play,
+ *  each song as wide as it is long; the longest song of the year is the red band. */
 function Grooves({ r }: { r: Year }) {
   const T = totalSeconds(r);
-  const R1 = 47.5, R0 = 17, span = R1 - R0;
-  const gap = Math.min(0.16, (span / r.songs) * 0.32);
+  const R1 = 47.6, R0 = 18.4, span = R1 - R0;
   const longest = Math.max(...r.durations);
   let acc = 0;
-  const rings = r.durations.map((d, i) => {
+  const seps: JSX.Element[] = [];
+  let red: JSX.Element | null = null;
+  r.durations.forEach((d, i) => {
     const w = (d / T) * span;
-    const mid = R1 - (acc + w / 2);
+    const outer = R1 - acc;
+    if (d === longest && !red) red = <circle key="red" cx="50" cy="50" r={(outer - w / 2).toFixed(3)} fill="none" stroke="#e5361b" strokeWidth={(w * 0.82).toFixed(3)} />;
+    if (i > 0) seps.push(<circle key={i} cx="50" cy="50" r={outer.toFixed(3)} fill="none" stroke="#4a4a4a" strokeWidth=".16" />);
     acc += w;
-    return (
-      <circle key={i} cx="50" cy="50" r={mid.toFixed(3)} fill="none"
-        stroke={d === longest ? "#e5361b" : "#121212"}
-        strokeWidth={Math.max(0.05, w - gap).toFixed(3)} />
-    );
   });
   return (
-    <svg viewBox="0 0 100 100" role="img" aria-label={`The best of ${r.year}: ${r.songs} songs drawn as grooves`}>
-      <rect width="100" height="100" fill="#fff" />
-      {rings}
+    <svg viewBox="0 0 100 100" role="img" aria-label={`The best of ${r.year}: ${r.songs} songs as grooves`}>
+      <circle cx="50" cy="50" r="49.6" fill="#121212" />
+      <circle cx="50" cy="50" r={R1} fill="none" stroke="#2e2e2e" strokeWidth=".35" />
+      <circle cx="50" cy="50" r={R0} fill="none" stroke="#2e2e2e" strokeWidth=".35" />
+      {red}
+      {seps}
       <circle cx="50" cy="50" r="16.2" fill="#fff" />
       <circle cx="50" cy="50" r=".9" fill="#121212" />
       <text className="yr" x="50" y="46.2" textAnchor="middle" fontSize="7.2" letterSpacing="-.3" fill="#121212">{r.year}</text>
@@ -58,5 +60,10 @@ export default function Cover({ r, system = COVER_SYSTEM, priority = false }: { 
       </span>
     );
   }
-  return <span className="cv groove"><Grooves r={r} /></span>;
+  return (
+    <span className="cv groove">
+      <span className="disc"><Grooves r={r} /></span>
+      <span className="sheen" aria-hidden="true" />
+    </span>
+  );
 }

@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { getYear, spotifyUrl } from "@/lib/archive";
-import Cover from "@/components/Cover";
+import SpinningCover from "@/components/SpinningCover";
 
 export interface Playable {
   playlistId: string;
@@ -50,7 +50,7 @@ export default function PlayerProvider({ children }: { children: React.ReactNode
     s.async = true;
     s.onerror = () => setFailed(true);
     document.body.appendChild(s);
-    window.setTimeout(() => { if (!api.current) setFailed(true); }, 8000);
+    window.setTimeout(() => { if (!api.current) setFailed(true); }, 4000);
   }, [start]);
 
   const play = useCallback((p: Playable) => {
@@ -70,7 +70,7 @@ export default function PlayerProvider({ children }: { children: React.ReactNode
       {children}
       <aside className={`player${current ? " on" : ""}`} aria-label="Now playing" aria-hidden={!current}>
         <div className="wrap">
-          {yr ? <div className="pc"><Cover r={yr} /></div> : <span className="dot" aria-hidden="true" />}
+          {yr ? <div className="pc"><SpinningCover r={yr} playing /></div> : <span className="dot" aria-hidden="true" />}
           <div className="np">
             <small>On air</small>
             <b>{current?.title}</b>
@@ -79,8 +79,13 @@ export default function PlayerProvider({ children }: { children: React.ReactNode
           <div className="deck">
             <div className="emb" hidden={failed}><div ref={slot} /></div>
             {failed && current && (
-              <p className="off">The player couldn’t load here. <a href={spotifyUrl(current.playlistId)}>Listen on Spotify ↗</a></p>
+              <div className="emb">
+                <iframe key={current.playlistId} title={`${current.title} on Spotify`}
+                  src={`https://open.spotify.com/embed/playlist/${current.playlistId}?utm_source=generator`}
+                  height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" />
+              </div>
             )}
+            {current && <a className="off" href={spotifyUrl(current.playlistId)}>Spotify ↗</a>}
           </div>
           <button className="x-btn" onClick={stop} aria-label="Stop and close the player">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>

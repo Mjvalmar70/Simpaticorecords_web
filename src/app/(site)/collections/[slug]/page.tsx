@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Cover from "@/components/Cover";
+import YearSleeve from "@/components/YearSleeve";
 import PlayButton from "@/components/player/PlayButton";
 import { YEARS, hm, ms, spotifyUrl, totalSeconds, yearSlug, yy } from "@/lib/archive";
 
@@ -33,7 +33,7 @@ export default function YearPage({ params }: { params: { slug: string } }) {
   return (
     <div className="wrap">
       <div className="yr fade">
-        <div className="sleeve"><Cover r={r} priority /></div>
+        <YearSleeve r={r} />
         <div>
           <div className="crumb"><Link href="/collections">Archive</Link> · SR–{yy(r.year)}</div>
           <h1>{r.year}</h1>

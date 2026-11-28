@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { Playlist } from "@/lib/archive";
 import { spotifyUrl } from "@/lib/archive";
-import PlayButton from "./player/PlayButton";
 
 export default function PlaylistPage({ p, kind, all }: { p: Playlist; kind: "Moods" | "Styles"; all: Playlist[] }) {
   const base = kind === "Moods" ? "/moods" : "/styles";
@@ -10,24 +9,30 @@ export default function PlaylistPage({ p, kind, all }: { p: Playlist; kind: "Moo
   return (
     <div className="wrap">
       <section className="page pl fade">
-        <div>
-          <div className="crumb"><Link href={base}>{kind}</Link></div>
+        <div className="pl-head">
+          <div className="crumb"><Link href={base}>{kind}</Link> · {i + 1} of {all.length}</div>
           <h1>{p.title}</h1>
           {p.description && <p className="desc">{p.description}</p>}
-          <PlayButton label="Play" item={{ playlistId: p.playlistId, title: p.title, meta: kind === "Moods" ? "A mood" : "A style" }} />
           <a className="ext" href={spotifyUrl(p.playlistId)}>Open on Spotify ↗</a>
         </div>
-        <div>
-          <h2 className="label">More {kind.toLowerCase()}</h2>
-          <ul className="list">
-            {all.filter((x) => x !== p).map((x) => <li key={x.slug}><Link href={`${base}/${x.slug}`}>{x.title}<i>→</i></Link></li>)}
-          </ul>
+        <div className="spotify">
+          <iframe
+            title={`${p.title} on Spotify`}
+            src={`https://open.spotify.com/embed/playlist/${p.playlistId}?utm_source=generator`}
+            width="100%" height="480" loading="lazy"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" />
         </div>
       </section>
       <nav className="pn" aria-label={`Other ${kind.toLowerCase()}`}>
         <Link href={`${base}/${prev.slug}`}><small>Previous</small>← {prev.title}</Link>
         <Link href={`${base}/${next.slug}`} style={{ textAlign: "right" }}><small>Next</small>{next.title} →</Link>
       </nav>
+      <section className="more-pl">
+        <h2 className="label">All {kind.toLowerCase()}</h2>
+        <ul className="list cols3">
+          {all.map((x) => <li key={x.slug}><Link href={`${base}/${x.slug}`} aria-current={x === p ? "page" : undefined}>{x.title}<i>→</i></Link></li>)}
+        </ul>
+      </section>
     </div>
   );
 }
