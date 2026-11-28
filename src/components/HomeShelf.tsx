@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CoverSystem, Year } from "@/lib/archive";
 import { hm, totalSeconds, yearSlug, yy } from "@/lib/archive";
 import { COVER_SYSTEM } from "@/lib/site";
+import { TAPES_SORTED, tapeDate } from "@/lib/tapes";
 import { spectrumColor } from "./Cover";
 import SpinningCover from "./SpinningCover";
 import { usePlayer } from "./player/PlayerProvider";
@@ -48,11 +49,18 @@ export default function HomeShelf({ years }: { years: Year[] }) {
 
       <div className="shelf" ref={ref}>
         <Link className="tapes-lbl" href="/tapes"><b>The Tapes</b>The eighties to 2004. Being found.</Link>
-        {[0, 1, 2, 3].map((i) => <span key={i} className="tape" style={{ ["--i" as string]: String(i) }} aria-hidden="true">?</span>)}
+        {TAPES_SORTED.map((x, i) => (
+          <Link key={x.slug} href={`/tapes/${x.slug}`} className="spine tsp"
+            style={{ ["--i" as string]: String(i), ["--sp-bg" as string]: x.spine.bg, ["--sp-ink" as string]: x.spine.ink, ["--sp-line" as string]: x.spine.bg } as React.CSSProperties}
+            aria-label={`${x.title}, a tape, ${tapeDate(x)}`}>
+            <span className="t">{x.title}</span>
+            <span className="y">{x.year ? `’${String(x.year).slice(2)}` : "?"}</span>
+          </Link>
+        ))}
         {asc.map((r, i) => (
           <Link key={r.year} href={`/collections/${yearSlug(r.year)}`}
             className={`spine${current?.year === r.year ? " playing" : ""}${cur.year === r.year ? " cur" : ""}`}
-            style={spineStyle(r, COVER_SYSTEM, i + 4)}
+            style={spineStyle(r, COVER_SYSTEM, i + TAPES_SORTED.length)}
             aria-label={`The best of ${r.year}, ${r.songs} songs`}
             onMouseEnter={() => setCur(r)} onFocus={() => setCur(r)}>
             <span className="sr">SR</span>

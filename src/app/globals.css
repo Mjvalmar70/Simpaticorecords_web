@@ -61,6 +61,9 @@ h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -.035em; line-height: 
 .tape { flex: none; width: 30px; height: clamp(120px, 15vw, 150px); border: 1px dashed var(--mute); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; font-size: 11px; color: var(--mute); font-stretch: 75%; }
 .tapes-lbl { flex: none; margin-right: auto; align-self: stretch; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 18px 10px 0; font-size: 13px; color: var(--mute); width: 150px; text-decoration: none; }
 .tapes-lbl b { display: block; color: var(--ink); font-size: 15px; }
+.spine.tsp { width: 30px; height: clamp(150px, 17vw, 190px); justify-content: flex-end; gap: 10px; border-radius: 2px 2px 0 0; }
+.spine.tsp .t { font-size: 11.5px; max-height: 76%; overflow: hidden; text-overflow: ellipsis; }
+.spine.tsp .y { font-size: 12px; }
 .readout { display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; padding-top: 16px; min-height: 64px; }
 .readout b { font-stretch: 125%; font-weight: 800; font-size: 26px; letter-spacing: -.03em; }
 .readout span { color: var(--mute); }
@@ -153,6 +156,16 @@ ol.tl li.more { grid-template-columns: minmax(0, 1fr); color: var(--mute); borde
 .tf-prev { max-width: 240px; border-radius: 8px; border: 1px solid var(--line); }
 
 /* tapes */
+.tapes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tcard { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; background: #f3f2ef; transition: transform .35s var(--ease); }
+.tcard img { width: 80%; height: 80%; object-fit: contain; box-shadow: 0 1px 2px rgba(0,0,0,.18), 0 18px 36px -20px rgba(0,0,0,.4); }
+.grid a:hover .tcard { transform: translateY(-6px); }
+.tape-pg .jcard { display: block; width: 100%; height: auto; box-shadow: 0 1px 2px rgba(0,0,0,.18), 0 30px 60px -30px rgba(0,0,0,.45); }
+.yr h1.tape-h { font-stretch: 125%; font-size: clamp(34px, 5vw, 76px); overflow-wrap: anywhere; letter-spacing: -.04em; line-height: .95; text-wrap: balance; }
+.tape-pg .dated { color: var(--mute); font-size: 14px; margin: 6px 0 22px; max-width: 34em; }
+.tape-pg .soon { color: var(--mute); font-size: 15px; margin: 10px 0 0; }
+.tape-pg .side + .side { margin-top: 22px; }
+.tape-pg .notes .label { margin-top: 4px; }
 .tp { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 5vw, 72px); align-items: end; }
 .cass { display: flex; align-items: flex-end; gap: 3px; border-bottom: 4px solid var(--ink); padding-top: 20px; overflow: hidden; }
 .cass .tape { height: 150px; width: 26px; }
@@ -200,6 +213,8 @@ ol.tl li.more { grid-template-columns: minmax(0, 1fr); color: var(--mute); borde
 
 @media (max-width: 900px) {
   .hero, .index, .yr, .tp, .pl { grid-template-columns: minmax(0, 1fr); }
+  .tapes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tape-pg .sleeve { position: static; }
   .hero-rec { justify-self: start; width: min(62%, 300px); }
   .list.cols3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sleeve { position: static; }
@@ -221,7 +236,7 @@ ol.tl li.more { grid-template-columns: minmax(0, 1fr); color: var(--mute); borde
 .intro .ln > span { animation: lnUp 1s var(--ease) both; animation-delay: calc(var(--d, 0) * 1ms); }
 .intro .hero-copy { animation: fadeUp .9s var(--ease) .55s both; }
 .intro .hero-rec { animation: recIn 1.4s var(--ease) .2s both; }
-.intro .spine, .intro .tape { animation: rise .8s var(--ease) backwards; animation-delay: calc(700ms + var(--i, 0) * 45ms); }
+.intro .spine, .intro .tape, .intro .tsp { animation: rise .8s var(--ease) backwards; animation-delay: calc(700ms + var(--i, 0) * 45ms); }
 .intro .tapes-lbl, .intro .readout { animation: fadeUp .8s var(--ease) 1.6s both; }
 @keyframes lnUp { from { transform: translateY(110%); } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } }
