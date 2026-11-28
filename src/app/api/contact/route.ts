@@ -10,7 +10,7 @@ export async function POST(req: NextRequest) {
   }
 
   const { error } = await resend.emails.send({
-    from: "Simpático Records <onboarding@resend.dev>",
+    from: "Simpático Records <hello@simpaticorecords.com>",
     to: "mjvalmar70@gmail.com",
     replyTo: email,
     attachments:

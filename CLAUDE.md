@@ -56,7 +56,7 @@ Envía email de notificación interna con datos del formulario de tapes.
 { "name": "...", "email": "...", "what": "...", "memory": "..." }
 ```
 
-**Sender:** `Simpático Records <onboarding@resend.dev>` (temporal hasta verificar dominio)
+**Sender:** `Simpático Records <hello@simpaticorecords.com>` (dominio verificado en Resend; DNS en Cloudflare)
 **Recipient:** `mjvalmar70@gmail.com`
 
 ---
@@ -184,7 +184,7 @@ Las imágenes se asignan en código por slug/año — no se suben a Sanity.
 
 ## Pendiente
 
-- [ ] Verificar dominio `simpaticorecords.com` en Resend (para usar como sender en producción)
+- [x] Dominio `simpaticorecords.com` verificado en Resend; sender `hello@simpaticorecords.com`
 - [ ] Añadir Spotify URLs a las colecciones en Sanity (actualmente usan placeholder)
 - [ ] Contenido real para /tapes (cassettes y CDs históricos)
 - [ ] Contenido real para /merch (cuando haya producto)
