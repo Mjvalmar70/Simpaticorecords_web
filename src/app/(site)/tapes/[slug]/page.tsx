@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PlayButton from "@/components/player/PlayButton";
+import TapeSleeve from "@/components/TapeSleeve";
 import { spotifyUrl } from "@/lib/archive";
 import { TAPES, TAPES_SORTED, getTape, tapeCount, tapeDate, type TapeTrack } from "@/lib/tapes";
 
@@ -48,8 +49,7 @@ export default function TapePage({ params }: { params: { slug: string } }) {
     <div className="wrap">
       <div className="yr tape-pg fade">
         <div className="sleeve">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="jcard" src={x.cover} alt={`The cover of ${x.title}`} />
+          <TapeSleeve x={x} />
         </div>
         <div>
           <div className="crumb"><Link href="/tapes">The Tapes</Link> · SR–{x.cat}</div>

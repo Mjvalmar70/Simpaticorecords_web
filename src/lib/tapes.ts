@@ -131,8 +131,8 @@ export const TAPES: Tape[] = [
     },
   },
   {
-    slug: "a-gusto", cat: "T08", title: "A gusto", year: null, circa: false,
-    dated: "A soul compilation: its songs run from the sixties to the early eighties, so the songs alone can't tell when it was made.",
+    slug: "a-gusto", cat: "T08", title: "A gusto", year: 1997, circa: true,
+    dated: "A soul compilation, sixties to early eighties: dated from memory, around 1997.",
     cover: "/images/tapes/a-gusto.jpg", spine: { bg: "#f7c843", ink: "#121212" },
     sides: {
       A: [
@@ -179,8 +179,8 @@ export const TAPES: Tape[] = [
     },
   },
   {
-    slug: "psychedelic-years-1", cat: "T11", title: "The Psychedelic Years I", year: null, circa: false,
-    dated: "Its title says it: songs from 1966 to 1969, so the songs can't tell when the tape was made.",
+    slug: "psychedelic-years-1", cat: "T11", title: "The Psychedelic Years I", year: 1994, circa: true,
+    dated: "Songs from 1966 to 1969, recorded around 1994: dated from memory.",
     cover: "/images/tapes/psychedelic-years-1.jpg", spine: { bg: "#3b0f5c", ink: "#f2a516" },
     sides: {
       A: [
@@ -198,8 +198,8 @@ export const TAPES: Tape[] = [
     },
   },
   {
-    slug: "psychedelic-years-2", cat: "T12", title: "The Psychedelic Years II & Jimi Hendrix", year: null, circa: false,
-    dated: "Volume two of the 1966–69 tapes, with a side for Jimi Hendrix.",
+    slug: "psychedelic-years-2", cat: "T12", title: "The Psychedelic Years II & Jimi Hendrix", year: 1994, circa: true,
+    dated: "Volume two of the 1966–69 tapes, with a side for Jimi Hendrix. Recorded around 1994: dated from memory.",
     cover: "/images/tapes/psychedelic-years-2.jpg", spine: { bg: "#1d2f6e", ink: "#fbe9a8" },
     sides: {
       A: [

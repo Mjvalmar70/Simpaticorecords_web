@@ -244,3 +244,25 @@ ol.tl li.more { grid-template-columns: minmax(0, 1fr); color: var(--mute); borde
 @keyframes rise { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* cassette case */
+.tc { position: relative; aspect-ratio: 1; display: flex; align-items: center; perspective: 2600px; }
+.tc .case { position: relative; width: 100%; aspect-ratio: 160 / 102; transform-style: preserve-3d; }
+.tc .shell { position: absolute; inset: 0; width: 100%; height: 100%; font-family: inherit; filter: drop-shadow(0 26px 30px rgba(0,0,0,.28)); }
+.tc .lid { position: absolute; inset: 0; transform-origin: 50% 100%; transform-style: preserve-3d; transition: transform 1s cubic-bezier(.22,.8,.2,1); }
+.tc .lid .front, .tc .lid .back { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 3px; }
+.tc .lid .front { object-fit: cover; box-shadow: 0 1px 2px rgba(0,0,0,.2), 0 30px 50px -28px rgba(0,0,0,.5); user-select: none; }
+.tc .lid .back { background: #f1eee6; transform: rotateX(180deg); padding: 6% 6% 0; container-type: inline-size; color: #2a2a2a; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+.tc .lid .back b { display: block; font-size: 4.4cqw; font-weight: 800; letter-spacing: -.02em; margin-bottom: 2.4cqw; }
+.tc .lid .back ol { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 5cqw; font-size: 2.7cqw; line-height: 1.5; }
+.tc .lid .back li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tc .lid .back i { font-style: normal; opacity: .55; }
+.tc.open .lid { transform: rotateX(-112deg); }
+.tc .glass { position: absolute; inset: 0; border-radius: 6px; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 38%, rgba(255,255,255,.07) 62%, rgba(255,255,255,0) 80%); opacity: 0; transition: opacity .6s .5s; }
+.tc.open .glass { opacity: 1; }
+.hero-rec .tc .case { transform: translateY(-6%); }
+.tc-hold { all: unset; display: block; width: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tc-hold:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.tape-pg .sleeve .tc { margin-top: -12%; margin-bottom: -2%; }
+@media (max-width: 860px) { .tape-pg .sleeve .tc-hold { width: 88%; margin: 0 auto; } .tape-pg .sleeve .tc { margin-bottom: 10%; } }
+@media (prefers-reduced-motion: reduce) { .tc .lid { transition: none; } }
