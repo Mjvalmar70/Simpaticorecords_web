@@ -50,13 +50,6 @@ export default function TapePage({ params }: { params: { slug: string } }) {
         <div className="sleeve">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="jcard" src={x.cover} alt={`The cover of ${x.title}`} />
-          {x.inlay && (
-            <figure className="inlay">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={x.inlay} alt={`The original handwritten inlay of ${x.title}`} loading="lazy" />
-              <figcaption>The original inlay, by hand.</figcaption>
-            </figure>
-          )}
         </div>
         <div>
           <div className="crumb"><Link href="/tapes">The Tapes</Link> · SR–{x.cat}</div>

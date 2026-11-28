@@ -163,9 +163,6 @@ ol.tl li.more { grid-template-columns: minmax(0, 1fr); color: var(--mute); borde
 .tape-pg .jcard { display: block; width: 100%; height: auto; box-shadow: 0 1px 2px rgba(0,0,0,.18), 0 30px 60px -30px rgba(0,0,0,.45); }
 .yr h1.tape-h { font-stretch: 125%; font-size: clamp(34px, 5vw, 76px); overflow-wrap: anywhere; letter-spacing: -.04em; line-height: .95; text-wrap: balance; }
 .tape-pg .dated { color: var(--mute); font-size: 14px; margin: 6px 0 22px; max-width: 34em; }
-.tape-pg .inlay { margin: 28px 0 0; width: 72%; }
-.tape-pg .inlay img { display: block; width: 100%; height: auto; box-shadow: 0 1px 2px rgba(0,0,0,.15), 0 18px 36px -22px rgba(0,0,0,.4); transform: rotate(-1.2deg); }
-.tape-pg .inlay figcaption { color: var(--mute); font-size: 13px; margin-top: 12px; }
 .tape-pg .soon { color: var(--mute); font-size: 15px; margin: 10px 0 0; }
 .tape-pg .side + .side { margin-top: 22px; }
 .tape-pg .notes .label { margin-top: 4px; }

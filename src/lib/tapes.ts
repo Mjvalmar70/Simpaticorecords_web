@@ -14,8 +14,6 @@ export interface Tape {
   dated: string;
   note?: string;
   cover: string;          // /images/tapes/…
-  /** Handwritten original, when the cover had to be made new. */
-  inlay?: string;
   spine: { bg: string; ink: string };
   sides: { A: TapeTrack[]; B?: TapeTrack[] };
   incomplete?: boolean;   // tracklist still being transcribed
@@ -166,8 +164,7 @@ export const TAPES: Tape[] = [
   {
     slug: "feeling-lucky", cat: "T10", title: "Feeling Lucky", year: 1995, circa: true,
     dated: "Dated by its newest songs: The Killer Barbies, Dressed to Kiss, 1995.",
-    note: "It had no printed cover, only a handwritten inlay. The cover was made in 2026.",
-    cover: "/images/tapes/feeling-lucky.jpg", inlay: "/images/tapes/feeling-lucky-inlay.jpg", spine: { bg: "#1f7a4a", ink: "#f3ead2" },
+    cover: "/images/tapes/feeling-lucky.jpg", spine: { bg: "#1f7a4a", ink: "#f3ead2" },
     sides: {
       A: [
         ...t("The Jesus and Mary Chain", "Feeling Lucky", "Save Me", "Till It Shines"), ...t("Bob Dylan", "Jokerman"),
@@ -184,8 +181,7 @@ export const TAPES: Tape[] = [
   {
     slug: "psychedelic-years-1", cat: "T11", title: "The Psychedelic Years I", year: null, circa: false,
     dated: "Its title says it: songs from 1966 to 1969, so the songs can't tell when the tape was made.",
-    note: "It had no printed cover, only a handwritten inlay. The cover was made in 2026.",
-    cover: "/images/tapes/psychedelic-years-1.jpg", inlay: "/images/tapes/psychedelic-years-1-inlay.jpg", spine: { bg: "#3b0f5c", ink: "#f2a516" },
+    cover: "/images/tapes/psychedelic-years-1.jpg", spine: { bg: "#3b0f5c", ink: "#f2a516" },
     sides: {
       A: [
         ...t("The Byrds", "Eight Miles High"), ...t("Jefferson Airplane", "White Rabbit"), ...t("The Turtles", "Happy Together"),
@@ -204,8 +200,7 @@ export const TAPES: Tape[] = [
   {
     slug: "psychedelic-years-2", cat: "T12", title: "The Psychedelic Years II & Jimi Hendrix", year: null, circa: false,
     dated: "Volume two of the 1966–69 tapes, with a side for Jimi Hendrix.",
-    note: "It had no printed cover, only a handwritten inlay. The cover was made in 2026.",
-    cover: "/images/tapes/psychedelic-years-2.jpg", inlay: "/images/tapes/psychedelic-years-2-inlay.jpg", spine: { bg: "#1d2f6e", ink: "#fbe9a8" },
+    cover: "/images/tapes/psychedelic-years-2.jpg", spine: { bg: "#1d2f6e", ink: "#fbe9a8" },
     sides: {
       A: [
         ...t("The Youngbloods", "Darkness, Darkness"), ...t("Donovan", "Sunshine Superman"), ...t("Procol Harum", "A Whiter Shade of Pale"),
