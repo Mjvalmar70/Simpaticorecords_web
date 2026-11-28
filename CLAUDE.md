@@ -12,48 +12,33 @@
 
 ---
 
-## Design System
+## Design System (rediseño nov 2026)
 
-### Colores
-```
-Background:  #0A0A0A
-Text:        #F5F4F0
-Accent gold: #C8A96E
-```
+Idea: la estantería del sello. Cada año es un lomo (grosor = nº de canciones); al sacarlo, la funda con sus notas.
 
-### Tipografía
-| Uso | Fuente | Clase Tailwind |
-|-----|--------|----------------|
-| Títulos principales | Playfair Display | `font-playfair` |
-| Cuerpo, labels, botones | DM Sans | `font-dm font-light` |
-| Labels uppercase | DM Sans | `font-dm text-[10px] tracking-[0.3em] uppercase text-[#C8A96E]` |
-
-### Principios visuales
-- Oscuro, editorial, minimalista
-- Sin bordes decorativos innecesarios
-- Espaciado generoso (`py-24` entre secciones, `py-32` en secciones grandes)
-- Hover states: `text-[#C8A96E]`, `border-[#C8A96E]`
-- Transiciones: `transition-all duration-300`
+- Fondo blanco puro, tinta `#121212`, un solo acento rojo `#e5361b` que solo se enciende con lo que suena. Modo oscuro automático.
+- Tipografía: solo Archivo (Google Fonts, ejes wdth y wght): condensada en lomos, expandida y 800 en años y títulos.
+- Estilos en `src/app/globals.css` (CSS propio, sin clases Tailwind en las páginas).
+- Portadas: `src/components/Cover.tsx`. Sistema activo en `COVER_SYSTEM` (`src/lib/site.ts`): `groove` (por defecto), `spectrum` o `found`.
+- Reproductor persistente: `src/components/player/PlayerProvider.tsx` (Spotify iFrame API).
 
 ---
 
 ## Arquitectura de rutas
 
 ```
-/                          → Home (hero + featured collection + grid 6 colecciones)
-/archive                   → Índice editorial con 4 secciones (Collections, Styles, Moods, Tapes)
-/collections               → Grid completo de colecciones (desde Sanity)
-/collections/[slug]        → Detalle de colección con embed Spotify
-/moods                     → Grid de moods (desde Sanity)
-/moods/[slug]              → Detalle de mood con embed Spotify
-/styles                    → Grid de 18 estilos (desde Sanity)
-/styles/[slug]             → Detalle de estilo con embed Spotify
-/tapes                     → Physical archive + contact form (→ /api/contact)
-/drops                     → Header + newsletter signup (→ /api/subscribe tag:drops)
-/merch                     → Header + waitlist signup (→ /api/subscribe tag:merch-waitlist)
-/about                     → About page
+/                          → Home: estantería de lomos + índice de moods y styles
+/collections               → El archivo: todas las portadas
+/collections/archive-YYYY  → Página de un año: portada, notas (tracklist), reproducir
+/moods, /moods/[slug]      → Moods
+/styles, /styles/[slug]    → Styles
+/tapes                     → The Tapes + formulario (→ /api/contact)
+/about                     → About
 /studio                    → Sanity Studio
+/archive → /collections; /drops y /merch → / (segunda fase)
 ```
+
+**Datos:** las páginas públicas leen de `src/lib/archive.ts` (playlists, duraciones y tracklists sacados de Spotify), no de Sanity. Para añadir 2026: una entrada más en `YEARS`.
 
 ---
 

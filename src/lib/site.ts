@@ -10,3 +10,8 @@ export const siteContact = {
 };
 
 export const contactEmailHref = `mailto:${siteContact.email}`;
+
+// Cover system used across the site: "groove" (the record as its tracklist),
+// "spectrum" (one colour per year) or "found" (the photographs, edited).
+import type { CoverSystem } from "./archive";
+export const COVER_SYSTEM: CoverSystem = "groove";

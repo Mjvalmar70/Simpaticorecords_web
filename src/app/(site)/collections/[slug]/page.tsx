@@ -1,146 +1,65 @@
-import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
-import { client } from "@/sanity/lib/client";
-import { gradientBySlug, toEmbedUrl } from "@/lib/data";
-import SpotifyEmbed from "@/components/SpotifyEmbed";
+import { notFound } from "next/navigation";
+import Cover from "@/components/Cover";
+import PlayButton from "@/components/player/PlayButton";
+import { YEARS, hm, ms, spotifyUrl, totalSeconds, yearSlug, yy } from "@/lib/archive";
 
-async function getCollection(slug: string) {
-  return client.fetch(
-    `*[_type == "collection" && slug.current == $slug][0] {
-      title, year, featured, shortDescription, spotifyUrl,
-      "slug": slug.current
-    }`,
-    { slug }
-  );
+const bySlug = (slug: string) => YEARS.find((r) => yearSlug(r.year) === slug);
+
+export function generateStaticParams() {
+  return YEARS.map((r) => ({ slug: yearSlug(r.year) }));
 }
 
-async function getOtherCollections(slug: string) {
-  return client.fetch(
-    `*[_type == "collection" && slug.current != $slug] | order(year desc) {
-      title, year, "slug": slug.current
-    }`,
-    { slug }
-  );
+export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+  const r = bySlug(params.slug);
+  if (!r) return {};
+  return {
+    title: `The best of ${r.year}`,
+    description: `${r.songs} songs, ${hm(totalSeconds(r))}. Opens with ${r.tracks[0].title} by ${r.tracks[0].artist}.`,
+  };
 }
 
-interface Props {
-  params: { slug: string };
-}
-
-export default async function CollectionDetailPage({ params }: Props) {
-  const [collection, others] = await Promise.all([
-    getCollection(params.slug),
-    getOtherCollections(params.slug),
-  ]);
-  if (!collection) notFound();
-  const gradient = gradientBySlug[collection.slug] ?? "linear-gradient(135deg, #0a0a0a 0%, #0a0a0a 100%)";
-  const imageSrc = `/images/collections/${collection.year}.png`;
-  const embedUrl = collection.spotifyUrl ? toEmbedUrl(collection.spotifyUrl) : null;
+export default function YearPage({ params }: { params: { slug: string } }) {
+  const r = bySlug(params.slug);
+  if (!r) notFound();
+  const asc = [...YEARS].sort((a, b) => a.year - b.year);
+  const i = asc.indexOf(r);
+  const prev = asc[i - 1], next = asc[i + 1];
+  const T = totalSeconds(r);
+  const li = r.durations.indexOf(Math.max(...r.durations));
+  const longest = r.tracks[li] ? r.tracks[li].title : ms(r.durations[li]);
 
   return (
-    <div className="min-h-screen bg-[#0A0A0A] pt-32 pb-24 px-6 md:px-10">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-16">
-          <Link
-            href="/collections"
-            className="font-dm text-[10px] tracking-[0.3em] uppercase text-[#F5F4F0]/30 hover:text-[#C8A96E] transition-colors duration-300"
-          >
-            ← Collections
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-start">
-          {/* Left: visual */}
-          <div
-            className="aspect-[3/4] w-full relative border border-[rgba(245,244,240,0.06)] overflow-hidden"
-            style={{ background: gradient }}
-          >
-            <Image
-              src={imageSrc}
-              alt={collection.title}
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 50vw"
-              priority
-            />
-            <div className="absolute inset-0 flex items-center justify-center">
-              <span className="font-playfair text-[130px] md:text-[180px] font-bold text-[#F5F4F0]/[0.04] select-none leading-none">
-                {collection.year}
-              </span>
-            </div>
-            {collection.featured && (
-              <div className="absolute top-5 left-5">
-                <span className="text-[9px] font-dm font-light tracking-[0.2em] uppercase text-[#C8A96E] border border-[#C8A96E]/40 px-2 py-1">
-                  Featured
-                </span>
-              </div>
-            )}
-          </div>
-
-          {/* Right: info + embed */}
-          <div className="space-y-8">
-            <div>
-              <p className="font-dm text-[10px] tracking-[0.3em] uppercase text-[#C8A96E] mb-3">
-                {collection.year}
-              </p>
-              <h1 className="font-playfair text-4xl md:text-5xl text-[#F5F4F0] mb-4">
-                {collection.title}
-              </h1>
-              <div className="w-8 h-[1px] bg-[#C8A96E]/40 mb-6" />
-              {collection.shortDescription && (
-                <p className="font-dm font-light text-[#F5F4F0]/60 text-base leading-relaxed">
-                  {collection.shortDescription}
-                </p>
-              )}
-            </div>
-
-            {embedUrl && (
-              <div className="pt-4">
-                <p className="font-dm text-[10px] tracking-[0.3em] uppercase text-[#F5F4F0]/30 mb-4">
-                  Listen
-                </p>
-                <SpotifyEmbed
-                  embedUrl={embedUrl}
-                  title={collection.title}
-                  externalUrl={collection.spotifyUrl}
-                />
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Other collections — horizontal thumbnails */}
-        {others.length > 0 && (
-          <div className="mt-24 pt-16 border-t border-[rgba(245,244,240,0.08)]">
-            <p className="font-dm text-[10px] tracking-[0.3em] uppercase text-[#F5F4F0]/30 mb-8">
-              Other Archives
-            </p>
-            <div className="flex gap-4 overflow-x-auto pb-2">
-              {others.map((c: { slug: string; title: string; year: number }) => (
-                <Link
-                  key={c.slug}
-                  href={`/collections/${c.slug}`}
-                  className="group flex-shrink-0 flex flex-col items-center gap-2"
-                >
-                  <div className="relative w-20 h-20 overflow-hidden border border-[rgba(245,244,240,0.06)] group-hover:border-[#C8A96E] transition-colors duration-300">
-                    <Image
-                      src={`/images/collections/${c.year}.png`}
-                      alt={String(c.year)}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
-                      sizes="80px"
-                    />
-                  </div>
-                  <span className="font-dm text-[10px] tracking-[0.15em] text-[#F5F4F0]/40 group-hover:text-[#C8A96E] transition-colors duration-300">
-                    {c.year}
-                  </span>
-                </Link>
+    <div className="wrap">
+      <div className="yr fade">
+        <div className="sleeve"><Cover r={r} priority /></div>
+        <div>
+          <div className="crumb"><Link href="/collections">Archive</Link> · SR–{yy(r.year)}</div>
+          <h1>{r.year}</h1>
+          <p className="ttl">The best of {r.year} by simpaticorecords</p>
+          <p className="meta">{r.songs} songs · {hm(T)} · longest: {longest}</p>
+          <PlayButton label="Play the year" item={{ playlistId: r.playlistId, title: `The best of ${r.year}`, meta: `${r.songs} songs · ${hm(T)}`, year: r.year }} />
+          <a className="ext" href={spotifyUrl(r.playlistId)}>Open on Spotify ↗</a>
+          <div className="notes">
+            <h2 className="label">Liner notes</h2>
+            <ol className="tl">
+              {r.tracks.map((t, k) => (
+                <li key={k}>
+                  <span className="n">{k + 1}</span>
+                  <span>{t.title}<span className="a">{t.artist}</span></span>
+                  <span className="d">{ms(r.durations[k])}</span>
+                </li>
               ))}
-            </div>
+              {r.tracks.length < r.songs && <li className="more">And {r.songs - r.tracks.length} more, in the player.</li>}
+            </ol>
           </div>
-        )}
+        </div>
       </div>
+      <nav className="pn" aria-label="Other years">
+        {prev ? <Link href={`/collections/${yearSlug(prev.year)}`}><small>Previous year</small>← {prev.year}</Link> : <Link href="/tapes"><small>Before</small>← Tapes</Link>}
+        {next ? <Link href={`/collections/${yearSlug(next.year)}`} style={{ textAlign: "right" }}><small>Next year</small>{next.year} →</Link> : <span />}
+      </nav>
     </div>
   );
 }
