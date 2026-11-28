@@ -114,9 +114,9 @@ export const TAPES: Tape[] = [
     },
   },
   {
-    slug: "kathimandu", playlistId: "7BpjhS0ePrUlQpmEV04tyx", cat: "T07", title: "Kathimandu", year: 1996, circa: true,
+    slug: "kathmandu", playlistId: "7BpjhS0ePrUlQpmEV04tyx", cat: "T07", title: "Kathmandu", year: 1996, circa: true,
     dated: "Dated by its newest song: Orbital, The Box, 1996.",
-    cover: "/images/tapes/kathimandu.jpg", spine: { bg: "#1d3f9e", ink: "#f6ead2" },
+    cover: "/images/tapes/kathmandu.jpg", spine: { bg: "#1d3f9e", ink: "#f6ead2" },
     sides: {
       A: [
         ...t("Purr", "The Sun Comes Up Inside a Big Strawberry"), ...t("Orbital", "Adnan's"), ...t("Doctor Rockit", "At Home with the Hoppers"),
