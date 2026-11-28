@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Playlist } from "@/lib/archive";
 import { spotifyUrl } from "@/lib/archive";
+import { PlaylistCover } from "./Cover";
+import SpinningCover from "./SpinningCover";
 
 export default function PlaylistPage({ p, kind, all }: { p: Playlist; kind: "Moods" | "Styles"; all: Playlist[] }) {
   const base = kind === "Moods" ? "/moods" : "/styles";
@@ -10,6 +12,7 @@ export default function PlaylistPage({ p, kind, all }: { p: Playlist; kind: "Moo
     <div className="wrap">
       <section className="page pl fade">
         <div className="pl-head">
+          <div className="pl-rec"><SpinningCover><PlaylistCover p={p} kind={kind === "Moods" ? "mood" : "style"} /></SpinningCover></div>
           <div className="crumb"><Link href={base}>{kind}</Link> · {i + 1} of {all.length}</div>
           <h1>{p.title}</h1>
           {p.description && <p className="desc">{p.description}</p>}

@@ -119,6 +119,9 @@ ol.tl li.more { grid-template-columns: minmax(0, 1fr); color: var(--mute); borde
 .cv.groove .lbl b { font-stretch: 125%; font-weight: 800; font-size: 7.2cqw; letter-spacing: -.04em; line-height: 1; }
 .cv.groove .lbl i { width: 1.8cqw; height: 1.8cqw; border-radius: 50%; background: #121212; margin: 1.6cqw 0 1.8cqw; }
 .cv.groove .lbl span { font-size: 2.9cqw; white-space: nowrap; }
+.cv.pl .lbl b { font-size: var(--fs); max-width: 82%; line-height: 1.02; text-wrap: balance; }
+.cv.pl .lbl i { margin: 1.3cqw 0 1.4cqw; }
+.cv.pl.mood .sheen { background: conic-gradient(from 18deg, transparent 0deg, rgba(255,255,255,.22) 28deg, transparent 62deg, transparent 180deg, rgba(255,255,255,.16) 212deg, transparent 246deg); }
 .cv.groove .lbl small { font-size: 2.6cqw; color: #6b6b6b; white-space: nowrap; }
 .cv.found img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .cv.found .strip { position: absolute; left: 0; right: 0; bottom: 0; height: 15%; background: #fff; color: #121212; display: flex; align-items: center; justify-content: space-between; padding: 0 5cqw; font-size: 4.4cqw; }
@@ -132,6 +135,10 @@ ol.tl li.more { grid-template-columns: minmax(0, 1fr); color: var(--mute); borde
 .grid p { margin: 10px 0 0; display: flex; justify-content: space-between; gap: 8px; }
 .grid p b { font-stretch: 125%; font-weight: 800; font-size: 20px; letter-spacing: -.03em; }
 .grid p span { color: var(--mute); font-size: 14px; }
+.grid p b.pt { font-size: 18px; letter-spacing: -.02em; line-height: 1.15; }
+.grid p.pd { margin-top: 4px; color: var(--mute); font-size: 14px; display: block; }
+.pl-rec { width: min(100%, 340px); margin-bottom: 24px; }
+.pl-rec .cv { box-shadow: 0 26px 50px -30px rgba(0,0,0,.45); }
 
 /* playlist page (moods, styles) */
 .pl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: start; }

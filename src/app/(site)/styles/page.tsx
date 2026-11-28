@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { STYLES } from "@/lib/archive";
+import { PlaylistCover } from "@/components/Cover";
 
 export const metadata: Metadata = { title: "Styles" };
 
@@ -9,11 +10,15 @@ export default function Page() {
     <section className="wrap page">
       <h1 className="big">Styles</h1>
       <p className="lede">Eighteen styles, from acid jazz to weird songs. The archive cut by texture instead of by year.</p>
-      <ul className="list cols3" style={{ marginTop: "clamp(28px,4vw,56px)" }}>
+      <div className="grid">
         {STYLES.map((p) => (
-          <li key={p.slug}><Link href={`/styles/${p.slug}`}><span>{p.title}{p.description && <span className="sub">{p.description}</span>}</span><i>→</i></Link></li>
+          <Link key={p.slug} href={`/styles/${p.slug}`}>
+            <PlaylistCover p={p} kind="style" />
+            <p><b className="pt">{p.title.replace(/ Mood$/, "")}</b></p>
+            {p.description && <p className="pd">{p.description}</p>}
+          </Link>
         ))}
-      </ul>
+      </div>
     </section>
   );
 }

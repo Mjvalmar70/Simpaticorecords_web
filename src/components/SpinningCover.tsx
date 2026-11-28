@@ -10,7 +10,7 @@ const PLAY = 200;      // 33⅓ rpm
 
 /** A cover whose record turns: slowly at rest, at 33⅓ when it is playing.
  *  Speed eases like a real platter spinning up and down. */
-export default function SpinningCover({ r, playing = false, priority = false }: { r: Year; playing?: boolean; priority?: boolean }) {
+export default function SpinningCover({ r, children, playing = false, priority = false }: { r?: Year; children?: React.ReactNode; playing?: boolean; priority?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const target = useRef(IDLE);
   target.current = playing ? PLAY : IDLE;
@@ -31,5 +31,5 @@ export default function SpinningCover({ r, playing = false, priority = false }: 
     return () => cancelAnimationFrame(raf);
   }, []);
 
-  return <div ref={box} className={playing ? "is-playing" : undefined}><Cover r={r} priority={priority} /></div>;
+  return <div ref={box} className={playing ? "is-playing" : undefined}>{children ?? (r && <Cover r={r} priority={priority} />)}</div>;
 }

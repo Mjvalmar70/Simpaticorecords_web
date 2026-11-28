@@ -1,4 +1,4 @@
-import type { CoverSystem, Year } from "@/lib/archive";
+import type { CoverSystem, Playlist, Year } from "@/lib/archive";
 import { totalSeconds, yy } from "@/lib/archive";
 import { COVER_SYSTEM } from "@/lib/site";
 
@@ -66,6 +66,49 @@ export default function Cover({ r, system = COVER_SYSTEM, priority = false }: { 
           <i />
           <span>Simpático Records</span>
           <small>SR–{yy(r.year)} · {r.songs} songs</small>
+        </span>
+      </span>
+      <span className="sheen" aria-hidden="true" />
+    </span>
+  );
+}
+
+function ink(hex: string) {
+  const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 150 ? "#121212" : "#ffffff";
+}
+
+/** Moods: coloured vinyl, white label. Styles: black vinyl, coloured label.
+ *  Same grooves as the years: only the gaps between songs, each song as wide as it is long. */
+export function PlaylistCover({ p, kind }: { p: Playlist; kind: "mood" | "style" }) {
+  const d = p.durations.length ? p.durations : [1];
+  const T = d.reduce((a, b) => a + b, 0);
+  const R1 = 47.6, R0 = 18.4, span = R1 - R0;
+  const mood = kind === "mood";
+  const disc = mood ? p.color : "#121212";
+  const sep = mood ? "rgba(0,0,0,.2)" : "#4a4a4a";
+  const label = mood ? "#ffffff" : p.color;
+  const text = ink(label);
+  let acc = 0;
+  const seps = d.map((x, i) => {
+    const outer = R1 - acc; acc += (x / T) * span;
+    return i ? <circle key={i} cx="50" cy="50" r={outer.toFixed(3)} fill="none" stroke={sep} strokeWidth=".16" /> : null;
+  });
+  const title = p.title.replace(/ Mood$/, "");
+  return (
+    <span className={`cv groove pl ${kind}`}>
+      <span className="disc">
+        <svg viewBox="0 0 100 100" role="img" aria-label={`${p.title}: ${kind}`}>
+          <circle cx="50" cy="50" r="49.6" fill={disc} fillOpacity={mood ? 0.94 : 1} />
+          <circle cx="50" cy="50" r={R1} fill="none" stroke={mood ? "rgba(0,0,0,.22)" : "#2e2e2e"} strokeWidth=".35" />
+          <circle cx="50" cy="50" r={R0} fill="none" stroke={mood ? "rgba(0,0,0,.22)" : "#2e2e2e"} strokeWidth=".35" />
+          {seps}
+          <circle cx="50" cy="50" r="16.2" fill={label} />
+        </svg>
+        <span className="lbl" aria-hidden="true" style={{ color: text, ["--fs" as string]: title.length > 12 || Math.max(...title.split(" ").map((w) => w.length)) > 8 ? "3.9cqw" : "5.2cqw" }}>
+          <b>{title}</b>
+          <i style={{ background: text }} />
+          <span>Simpático Records</span>
         </span>
       </span>
       <span className="sheen" aria-hidden="true" />
