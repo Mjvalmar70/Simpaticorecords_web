@@ -132,7 +132,7 @@ export const TAPES: Tape[] = [
   },
   {
     slug: "a-gusto", cat: "T08", title: "A gusto", year: null, circa: false,
-    dated: "A soul compilation: its songs run from the sixties to 1973, so the songs alone can't tell when it was made.",
+    dated: "A soul compilation: its songs run from the sixties to the early eighties, so the songs alone can't tell when it was made.",
     cover: "/images/tapes/a-gusto.jpg", spine: { bg: "#f7c843", ink: "#121212" },
     sides: {
       A: [
