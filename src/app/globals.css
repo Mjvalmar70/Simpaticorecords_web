@@ -112,8 +112,11 @@ ol.tl li.more { grid-template-columns: minmax(0, 1fr); color: var(--mute); borde
 .cv.groove .disc { position: absolute; inset: 0; will-change: transform; }
 .cv.groove svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cv.groove .sheen { position: absolute; inset: .4%; border-radius: 50%; pointer-events: none; background: conic-gradient(from 18deg, transparent 0deg, rgba(255,255,255,.13) 28deg, transparent 62deg, transparent 180deg, rgba(255,255,255,.09) 212deg, transparent 246deg); -webkit-mask: radial-gradient(circle closest-side, transparent 33%, #000 34%, #000 96%, transparent 97%); mask: radial-gradient(circle closest-side, transparent 33%, #000 34%, #000 96%, transparent 97%); }
-.cv.groove text { font-family: "Archivo", system-ui, sans-serif; }
-.cv.groove text.yr { font-stretch: 125%; font-weight: 800; }
+.cv.groove .lbl { position: absolute; left: 50%; top: 50%; width: 32.4%; aspect-ratio: 1; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #121212; line-height: 1.15; }
+.cv.groove .lbl b { font-stretch: 125%; font-weight: 800; font-size: 7.2cqw; letter-spacing: -.04em; line-height: 1; }
+.cv.groove .lbl i { width: 1.8cqw; height: 1.8cqw; border-radius: 50%; background: #121212; margin: 1.6cqw 0 1.8cqw; }
+.cv.groove .lbl span { font-size: 2.9cqw; white-space: nowrap; }
+.cv.groove .lbl small { font-size: 2.6cqw; color: #6b6b6b; white-space: nowrap; }
 .cv.found img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .cv.found .strip { position: absolute; left: 0; right: 0; bottom: 0; height: 15%; background: #fff; color: #121212; display: flex; align-items: center; justify-content: space-between; padding: 0 5cqw; font-size: 4.4cqw; }
 .cv.found .strip b { font-stretch: 125%; font-weight: 800; font-size: 6.4cqw; letter-spacing: -.04em; }

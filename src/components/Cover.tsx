@@ -34,10 +34,6 @@ function Grooves({ r }: { r: Year }) {
       {red}
       {seps}
       <circle cx="50" cy="50" r="16.2" fill="#fff" />
-      <circle cx="50" cy="50" r=".9" fill="#121212" />
-      <text className="yr" x="50" y="46.2" textAnchor="middle" fontSize="7.2" letterSpacing="-.3" fill="#121212">{r.year}</text>
-      <text x="50" y="58" textAnchor="middle" fontSize="2.9" fill="#121212">Simpático Records</text>
-      <text x="50" y="61.6" textAnchor="middle" fontSize="2.6" fill="#6b6b6b">{`SR–${yy(r.year)} · ${r.songs} songs`}</text>
     </svg>
   );
 }
@@ -62,7 +58,16 @@ export default function Cover({ r, system = COVER_SYSTEM, priority = false }: { 
   }
   return (
     <span className="cv groove">
-      <span className="disc"><Grooves r={r} /></span>
+      <span className="disc">
+        <Grooves r={r} />
+        {/* The label is HTML, not SVG text: Safari mis-draws SVG text in a turning layer. */}
+        <span className="lbl" aria-hidden="true">
+          <b>{r.year}</b>
+          <i />
+          <span>Simpático Records</span>
+          <small>SR–{yy(r.year)} · {r.songs} songs</small>
+        </span>
+      </span>
       <span className="sheen" aria-hidden="true" />
     </span>
   );
