@@ -179,8 +179,8 @@ export const TAPES: Tape[] = [
     },
   },
   {
-    slug: "psychedelic-years-1", cat: "T11", title: "The Psychedelic Years I", year: 1994, circa: true,
-    dated: "Songs from 1966 to 1969, recorded around 1994: dated from memory.",
+    slug: "psychedelic-years-1", cat: "T11", title: "The Psychedelic Years I", year: 1993, circa: true,
+    dated: "Songs from 1966 to 1969, recorded around 1993: dated from memory.",
     cover: "/images/tapes/psychedelic-years-1.jpg", spine: { bg: "#3b0f5c", ink: "#f2a516" },
     sides: {
       A: [
@@ -198,8 +198,8 @@ export const TAPES: Tape[] = [
     },
   },
   {
-    slug: "psychedelic-years-2", cat: "T12", title: "The Psychedelic Years II & Jimi Hendrix", year: 1994, circa: true,
-    dated: "Volume two of the 1966–69 tapes, with a side for Jimi Hendrix. Recorded around 1994: dated from memory.",
+    slug: "psychedelic-years-2", cat: "T12", title: "The Psychedelic Years II & Jimi Hendrix", year: 1993, circa: true,
+    dated: "Volume two of the 1966–69 tapes, with a side for Jimi Hendrix. Recorded around 1993: dated from memory.",
     cover: "/images/tapes/psychedelic-years-2.jpg", spine: { bg: "#1d2f6e", ink: "#fbe9a8" },
     sides: {
       A: [
