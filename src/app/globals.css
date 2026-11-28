@@ -106,6 +106,9 @@ ol.tl li.more { grid-template-columns: minmax(0, 1fr); color: var(--mute); borde
 
 /* covers */
 .cv { position: relative; aspect-ratio: 1; overflow: hidden; display: block; background: #fff; container-type: inline-size; }
+.cv, .cv * { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+.hero-rec, .sleeve { -webkit-tap-highlight-color: transparent; }
+.hero-rec:focus:not(:focus-visible) { outline: none; }
 .cv.spectrum { background: var(--c); color: #121212; }
 .cv.spectrum .top { position: absolute; left: 6cqw; top: 5.5cqw; right: 6cqw; display: flex; justify-content: space-between; font-size: 4.2cqw; font-weight: 500; line-height: 1.2; }
 .cv.spectrum .num { position: absolute; left: 4.2cqw; bottom: -7cqw; font-stretch: 125%; font-weight: 800; font-size: 46cqw; line-height: .8; letter-spacing: -.06em; }
