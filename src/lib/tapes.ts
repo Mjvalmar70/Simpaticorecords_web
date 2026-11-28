@@ -24,7 +24,7 @@ const t = (artist: string, ...titles: string[]): TapeTrack[] => titles.map((titl
 
 export const TAPES: Tape[] = [
   {
-    slug: "indian-vibes", cat: "T01", title: "Indian Vibes", year: 2002, circa: true,
+    slug: "indian-vibes", playlistId: "4OZ8YRHQCsRMXLc0fWwf6M", cat: "T01", title: "Indian Vibes", year: 2002, circa: true,
     dated: "Dated by its newest songs: the Verve Remixed series, 2002.",
     cover: "/images/tapes/indian-vibes.jpg", spine: { bg: "#2fb5a6", ink: "#121212" }, incomplete: true,
     sides: { A: [
@@ -40,7 +40,7 @@ export const TAPES: Tape[] = [
     ] },
   },
   {
-    slug: "lets-jump", cat: "T02", title: "Let's Jump!", year: 1994, circa: true,
+    slug: "lets-jump", playlistId: "6qOvK1yRu7Gc97quEp3kPn", cat: "T02", title: "Let's Jump!", year: 1994, circa: true,
     dated: "Dated by its newest song: Luscious Jackson, Natural Ingredients, 1994.",
     cover: "/images/tapes/lets-jump.jpg", spine: { bg: "#3c63c9", ink: "#ffffff" },
     sides: {
@@ -53,7 +53,7 @@ export const TAPES: Tape[] = [
     },
   },
   {
-    slug: "despacito", cat: "T03", title: "Despacito", year: 2000, circa: true,
+    slug: "despacito", playlistId: "0zwyh0Re2X5E6uuf6gSGid", cat: "T03", title: "Despacito", year: 2000, circa: true,
     dated: "Dated by its newest songs: Tim Hutton and Arling & Cameron, 2000.",
     cover: "/images/tapes/despacito.jpg", spine: { bg: "#aa4040", ink: "#f8f2e6" },
     sides: {
@@ -69,7 +69,7 @@ export const TAPES: Tape[] = [
     },
   },
   {
-    slug: "espeso", cat: "T04", title: "Espeso", year: 2000, circa: true,
+    slug: "espeso", playlistId: "2GWXpmZTUHjJJq9JmJIrqs", cat: "T04", title: "Espeso", year: 2000, circa: true,
     dated: "Dated by its newest songs: St Germain, Tourist, 2000.",
     cover: "/images/tapes/espeso.jpg", spine: { bg: "#1896c4", ink: "#ffffff" },
     sides: {
@@ -81,7 +81,7 @@ export const TAPES: Tape[] = [
     },
   },
   {
-    slug: "liquido", cat: "T05", title: "Líquido", year: 2000, circa: true,
+    slug: "liquido", playlistId: "4ZbthV05VfSQOJudVbuWGX", cat: "T05", title: "Líquido", year: 2000, circa: true,
     dated: "Dated by its newest songs: St Germain, Tourist, 2000.",
     cover: "/images/tapes/liquido.jpg", spine: { bg: "#f5d508", ink: "#1f7a3c" },
     sides: {
@@ -96,7 +96,7 @@ export const TAPES: Tape[] = [
     },
   },
   {
-    slug: "conductor-de-cuarta", cat: "T06", title: "Para ser conductor de cuarta", year: 1999, circa: true,
+    slug: "conductor-de-cuarta", playlistId: "2NaWRs3pBdj3SO5wsnLYHH", cat: "T06", title: "Para ser conductor de cuarta", year: 1999, circa: true,
     dated: "Dated by its newest song: Dynamic Syncopation, Dynamism, 1999.",
     cover: "/images/tapes/cuarta.jpg", spine: { bg: "#f26a1b", ink: "#fdf0d8" },
     sides: {
@@ -114,7 +114,7 @@ export const TAPES: Tape[] = [
     },
   },
   {
-    slug: "kathimandu", cat: "T07", title: "Kathimandu", year: 1996, circa: true,
+    slug: "kathimandu", playlistId: "7BpjhS0ePrUlQpmEV04tyx", cat: "T07", title: "Kathimandu", year: 1996, circa: true,
     dated: "Dated by its newest song: Orbital, The Box, 1996.",
     cover: "/images/tapes/kathimandu.jpg", spine: { bg: "#1d3f9e", ink: "#f6ead2" },
     sides: {
@@ -131,7 +131,7 @@ export const TAPES: Tape[] = [
     },
   },
   {
-    slug: "a-gusto", cat: "T08", title: "A gusto", year: 1997, circa: true,
+    slug: "a-gusto", playlistId: "6ReltFPzJcZSi65xlLovXU", cat: "T08", title: "A gusto", year: 1997, circa: true,
     dated: "A soul compilation, sixties to early eighties: dated from memory, around 1997.",
     cover: "/images/tapes/a-gusto.jpg", spine: { bg: "#f7c843", ink: "#121212" },
     sides: {
