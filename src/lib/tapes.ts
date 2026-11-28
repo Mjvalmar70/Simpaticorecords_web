@@ -146,7 +146,7 @@ export const TAPES: Tape[] = [
     },
   },
   {
-    slug: "n-logo", cat: "T09", title: "N.Logo", year: 1997, circa: true,
+    slug: "n-logo", playlistId: "6Pzsp43uWXAwiqYGgJx8gI", cat: "T09", title: "N.Logo", year: 1997, circa: true,
     dated: "Dated by its newest songs: Van Morrison, The Healing Game, 1997.",
     cover: "/images/tapes/n-logo.jpg", spine: { bg: "#4b2377", ink: "#9cc0ee" },
     sides: {
@@ -162,7 +162,7 @@ export const TAPES: Tape[] = [
     },
   },
   {
-    slug: "feeling-lucky", cat: "T10", title: "Feeling Lucky", year: 1995, circa: true,
+    slug: "feeling-lucky", playlistId: "66lEWQzDteU4QyaFutB1B0", cat: "T10", title: "Feeling Lucky", year: 1995, circa: true,
     dated: "Dated by its newest songs: The Killer Barbies, Dressed to Kiss, 1995.",
     cover: "/images/tapes/feeling-lucky.jpg", spine: { bg: "#1f7a4a", ink: "#f3ead2" },
     sides: {
@@ -179,7 +179,7 @@ export const TAPES: Tape[] = [
     },
   },
   {
-    slug: "psychedelic-years-1", cat: "T11", title: "The Psychedelic Years I", year: 1993, circa: true,
+    slug: "psychedelic-years-1", playlistId: "4CDbe2IgP92Vl5VEqqPhwB", cat: "T11", title: "The Psychedelic Years I", year: 1993, circa: true,
     dated: "Songs from 1966 to 1969, recorded around 1993: dated from memory.",
     cover: "/images/tapes/psychedelic-years-1.jpg", spine: { bg: "#3b0f5c", ink: "#f2a516" },
     sides: {
@@ -198,7 +198,7 @@ export const TAPES: Tape[] = [
     },
   },
   {
-    slug: "psychedelic-years-2", cat: "T12", title: "The Psychedelic Years II & Jimi Hendrix", year: 1993, circa: true,
+    slug: "psychedelic-years-2", playlistId: "5mFB2qahEAgAhkH7zZ2QzW", cat: "T12", title: "The Psychedelic Years II & Jimi Hendrix", year: 1993, circa: true,
     dated: "Volume two of the 1966–69 tapes, with a side for Jimi Hendrix. Recorded around 1993: dated from memory.",
     cover: "/images/tapes/psychedelic-years-2.jpg", spine: { bg: "#1d2f6e", ink: "#fbe9a8" },
     sides: {
