@@ -26,11 +26,11 @@ export const TAPES: Tape[] = [
   {
     slug: "indian-vibes", playlistId: "4OZ8YRHQCsRMXLc0fWwf6M", cat: "T01", title: "Indian Vibes", year: 2002, circa: true,
     dated: "Dated by its newest songs: the Verve Remixed series, 2002.",
-    cover: "/images/tapes/indian-vibes.jpg", spine: { bg: "#2fb5a6", ink: "#121212" }, incomplete: true,
+    cover: "/images/tapes/indian-vibes.jpg", spine: { bg: "#2fb5a6", ink: "#121212" },
     sides: { A: [
       ...t("Nina Simone", "See-Line Woman (Masters At Work Remix)"),
       ...t("Sarah Vaughan", "Summertime (UFO Remix)"),
-      ...t("Billie Holiday", "Strange Fruit"),
+      ...t("Billie Holiday", "Strange Fruit (Tricky Remix)"),
       ...t("Carmen McRae", "How Long Has This Been Going On? (MJ Cole Remix)"),
       ...t("Astrud Gilberto", "Who Needs Forever? (Thievery Corporation Remix)"),
       ...t("Nina Simone", "Feeling Good (Joe Claussell Remix)"),
