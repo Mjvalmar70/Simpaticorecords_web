@@ -214,6 +214,73 @@ export const TAPES: Tape[] = [
       ],
     },
   },
+  {
+    slug: "singles", cat: "T13", title: "Singles", year: 1994, circa: true,
+    dated: "Spanish indie singles from the early nineties: dated around 1994.",
+    cover: "/images/tapes/singles.jpg", spine: { bg: "#e2412b", ink: "#f6ead2" },
+    sides: {
+      A: [
+        ...t("Los Planetas", "Pegado a ti", "Mi hermana pequeña", "El centro del cerebro", "Cada vez"),
+        ...t("Eliminator Jr", "Apathy", "Come Down Softly", "Byrd", "Dumbo"),
+        ...t("Usura", "Cockamamie"),
+      ],
+      B: [
+        ...t("Usura", "Fiddler's Green", "Lovesick", "Like a Sunday", "Brainstorm"),
+        ...t("Australian Blonde", "Chup Chup"), ...t("Big Crunch", "Broken Bones Broken Bottles"), ...t("Hébridas", "Alice Over"),
+      ],
+    },
+  },
+  {
+    slug: "azul", cat: "T14", title: "Azul", year: 1996, circa: true,
+    dated: "Dated by its newest song: Guided by Voices, The Official Ironmen Rally Song, 1996.",
+    cover: "/images/tapes/azul.jpg", spine: { bg: "#1c2150", ink: "#f2e9d4" },
+    sides: {
+      A: [
+        ...t("Van Morrison", "Perfect Fit", "Days Like This"),
+        ...t("Jeff Buckley", "Last Goodbye", "Lover, You Should've Come Over"),
+        ...t("Satchel", "Suffering", "Trouble Come Down"),
+        ...t("Guided by Voices", "The Official Ironmen Rally Song"),
+        ...t("The Lemonheads", "Buddy"),
+      ],
+      B: [
+        ...t("Buffalo Springfield", "For What It's Worth"), ...t("Paul Weller", "Wild Wood", "Shadow of the Sun"),
+        ...t("Ride", "Howard Hughes"), ...t("The Charlatans", "Just Lookin'", "Just When You're Thinkin' Things Over"),
+        ...t("Shed Seven", "Speakeasy"), ...t("Dinosaur Jr.", "Get Me"), ...t("Terrorvision", "Some People Say"),
+        ...t("Teenage Fanclub", "Mellow Doubt", "Some People Try to Fuck With You"),
+      ],
+    },
+  },
+  {
+    slug: "funky-groove", cat: "T15", title: "Funky Groove 1", year: 1993, circa: true,
+    dated: "Soul jazz and organ grooves, recorded around 1993: dated from memory.",
+    cover: "/images/tapes/funky-groove.jpg", spine: { bg: "#2b1a10", ink: "#f1e2c0" },
+    sides: {
+      A: [
+        ...t("Melvin Sparks", "Texas Twister"), ...t("Grant Green", "I Don't Want Nobody to Give Me Nothing"),
+        ...t("Jimmy Smith", "Root Down (And Get It)"), ...t("Lou Donaldson", "It's Your Thing"),
+      ],
+      B: [
+        ...t("Grant Green", "The Upshot"), ...t("Leon Spencer", "Message from the Meters"), ...t("Richard \"Groove\" Holmes", "Groovin' for Mr. G"),
+      ],
+    },
+  },
+  {
+    slug: "pa-que-cantes", cat: "T16", title: "Pa' que cantes", year: 1997, circa: true,
+    dated: "Dated by its newest songs: Brad, Interiors, and Buckshot LeFonque, Music Evolution, both 1997.",
+    cover: "/images/tapes/pa-que-cantes.jpg", spine: { bg: "#3aa38f", ink: "#f4f1e6" },
+    sides: {
+      A: [
+        ...t("The Smiths", "Unloveable", "There Is a Light That Never Goes Out"), ...t("Liz Phair", "Glory", "Never Said"),
+        ...t("The House of Love", "Beatles and Stones"), ...t("Belly", "Full Moon, Empty Heart"),
+        ...t("Teenage Fanclub", "Gene Clark", "Golden Glades"),
+      ],
+      B: [
+        ...t("Brad", "The Day Brings", "I Don't Know", "Some Never Come Home", "Circle & Line"),
+        ...t("Temple of the Dog", "Hunger Strike", "Call Me a Dog", "Wooden Jesus", "All Night Thing"),
+        ...t("Big Star", "The Ballad of El Goodo", "Thirteen", "Give Me Another Chance"), ...t("Buckshot LeFonque", "Weary With Toil"),
+      ],
+    },
+  },
 ];
 
 /** Shelf order: undated first (far left), then by year, then by catalogue number. */
