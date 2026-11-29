@@ -240,7 +240,7 @@ export const TAPES: Tape[] = [
         ...t("Jeff Buckley", "Last Goodbye", "Lover, You Should've Come Over"),
         ...t("Satchel", "Suffering", "Trouble Come Down"),
         ...t("Guided by Voices", "The Official Ironmen Rally Song"),
-        ...t("The Lemonheads", "Buddy"),
+        ...t("The Lemonheads", "My Drug Buddy"), ...t("Hank", "Mundo alrededor", "Humor"),
       ],
       B: [
         ...t("Buffalo Springfield", "For What It's Worth"), ...t("Paul Weller", "Wild Wood", "Shadow of the Sun"),
