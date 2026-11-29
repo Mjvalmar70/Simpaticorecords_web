@@ -215,7 +215,7 @@ export const TAPES: Tape[] = [
     },
   },
   {
-    slug: "singles", cat: "T13", title: "Singles", year: 1994, circa: true,
+    slug: "singles", playlistId: "2cic2TyjJ86CVXhBhZnGrw", cat: "T13", title: "Singles", year: 1994, circa: true,
     dated: "Spanish indie singles from the early nineties: dated around 1994.",
     cover: "/images/tapes/singles.jpg", spine: { bg: "#e2412b", ink: "#f6ead2" },
     sides: {
@@ -231,7 +231,7 @@ export const TAPES: Tape[] = [
     },
   },
   {
-    slug: "azul", cat: "T14", title: "Azul", year: 1996, circa: true,
+    slug: "azul", playlistId: "6WCGRiZh7IBb7BmymuNqpl", cat: "T14", title: "Azul", year: 1996, circa: true,
     dated: "Dated by its newest song: Guided by Voices, The Official Ironmen Rally Song, 1996.",
     cover: "/images/tapes/azul.jpg", spine: { bg: "#1c2150", ink: "#f2e9d4" },
     sides: {
@@ -251,7 +251,7 @@ export const TAPES: Tape[] = [
     },
   },
   {
-    slug: "funky-groove", cat: "T15", title: "Funky Groove 1", year: 1993, circa: true,
+    slug: "funky-groove", playlistId: "6eJzSYWcHx71pvDzueyL2I", cat: "T15", title: "Funky Groove 1", year: 1993, circa: true,
     dated: "Soul jazz and organ grooves, recorded around 1993: dated from memory.",
     cover: "/images/tapes/funky-groove.jpg", spine: { bg: "#2b1a10", ink: "#f1e2c0" },
     sides: {
@@ -265,7 +265,7 @@ export const TAPES: Tape[] = [
     },
   },
   {
-    slug: "pa-que-cantes", cat: "T16", title: "Pa' que cantes", year: 1997, circa: true,
+    slug: "pa-que-cantes", playlistId: "5dcV8yOLs8Eli4URNehLZM", cat: "T16", title: "Pa' que cantes", year: 1997, circa: true,
     dated: "Dated by its newest songs: Brad, Interiors, and Buckshot LeFonque, Music Evolution, both 1997.",
     cover: "/images/tapes/pa-que-cantes.jpg", spine: { bg: "#3aa38f", ink: "#f4f1e6" },
     sides: {
