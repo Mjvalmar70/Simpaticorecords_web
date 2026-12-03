@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import type { CoverSystem, Year } from "@/lib/archive";
 import { hm, totalSeconds, yearSlug, yy } from "@/lib/archive";
 import { COVER_SYSTEM } from "@/lib/site";
-import { TAPES_SORTED, tapeCount, tapeDate, type Tape } from "@/lib/tapes";
-import TapeCase from "./TapeCase";
+import { TAPES_SORTED, isCd, kind, tapeCount, tapeDate, type Tape } from "@/lib/tapes";
+import Carrier from "./Carrier";
 import { spectrumColor } from "./Cover";
 import SpinningCover from "./SpinningCover";
 import { usePlayer } from "./player/PlayerProvider";
@@ -46,8 +46,8 @@ export default function HomeShelf({ years }: { years: Year[] }) {
           </p>
         </div>
         {tape ? (
-          <Link className="hero-rec" href={`/tapes/${tape.slug}`} aria-label={`Open the tape ${tape.title}`}>
-            <TapeCase key={tape.slug} x={tape} playing={!!tape.playlistId && current?.playlistId === tape.playlistId} />
+          <Link className="hero-rec" href={`/tapes/${tape.slug}`} aria-label={`Open the ${kind(tape)} ${tape.title}`}>
+            <Carrier key={tape.slug} x={tape} playing={!!tape.playlistId && current?.playlistId === tape.playlistId} />
           </Link>
         ) : (
           <Link className="hero-rec" href={`/collections/${yearSlug(cur.year)}`} aria-label={`Open the best of ${cur.year}`}>
@@ -57,12 +57,12 @@ export default function HomeShelf({ years }: { years: Year[] }) {
       </section>
 
       <div className="shelf" ref={ref}>
-        <Link className="tapes-lbl" href="/tapes"><b>The Tapes</b>The eighties to 2004. Being found.</Link>
+        <Link className="tapes-lbl" href="/tapes"><b>The Tapes</b>Tapes and CDs, the eighties to 2007. Being found.</Link>
         {TAPES_SORTED.map((x, i) => (
-          <Link key={x.slug} href={`/tapes/${x.slug}`} className={`spine tsp${tape?.slug === x.slug ? " cur" : ""}`}
+          <Link key={x.slug} href={`/tapes/${x.slug}`} className={`spine tsp${isCd(x) ? " cd" : ""}${tape?.slug === x.slug ? " cur" : ""}`}
             onMouseEnter={() => setTape(x)} onFocus={() => setTape(x)}
             style={{ ["--i" as string]: String(i), ["--sp-bg" as string]: x.spine.bg, ["--sp-ink" as string]: x.spine.ink, ["--sp-line" as string]: x.spine.bg } as React.CSSProperties}
-            aria-label={`${x.title}, a tape, ${tapeDate(x)}`}>
+            aria-label={`${x.title}, a ${kind(x)}, ${tapeDate(x)}`}>
             <span className="t">{x.title}</span>
             <span className="y">{x.year ? `’${String(x.year).slice(2)}` : "?"}</span>
           </Link>
@@ -82,7 +82,7 @@ export default function HomeShelf({ years }: { years: Year[] }) {
       <div className="wrap readout" aria-live="polite">
         {tape ? (<>
           <b>{tape.title}</b>
-          <span>A tape, {tapeDate(tape)}. {tapeCount(tape)} songs. Opens with {tape.sides.A[0].title}, {tape.sides.A[0].artist}.</span>
+          <span>A {kind(tape)}, {tapeDate(tape)}. {tapeCount(tape)} songs. Opens with {tape.sides.A[0].title}, {tape.sides.A[0].artist}.</span>
         </>) : (<>
           <b>{cur.year}</b>
           <span>{cur.songs} songs, {hm(totalSeconds(cur))}. Opens with {cur.tracks[0].title}, {cur.tracks[0].artist}.</span>

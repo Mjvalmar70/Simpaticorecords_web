@@ -266,3 +266,22 @@ ol.tl li.more { grid-template-columns: minmax(0, 1fr); color: var(--mute); borde
 .tape-pg .sleeve .tc { margin-top: -12%; margin-bottom: -2%; }
 @media (max-width: 860px) { .tape-pg .sleeve .tc-hold { width: 88%; margin: 0 auto; } .tape-pg .sleeve .tc { margin-bottom: 10%; } }
 @media (prefers-reduced-motion: reduce) { .tc .lid { transition: none; } }
+
+/* The CDs: a jewel case whose booklet opens like a book, the disc in the tray */
+.tc.cd .case { width: 80%; aspect-ratio: 1; margin: 0 4% 0 auto; transition: transform 1s cubic-bezier(.22,.8,.2,1); }
+.tape-pg .tc.cd .case { width: 72%; margin: 0 auto; }
+.tape-pg .tc.cd.open .case { transform: translateX(25%); }
+.tc.cd .tray { position: absolute; inset: 0; border-radius: 3px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.25), 0 30px 50px -26px rgba(0,0,0,.55); }
+.tc.cd .tray svg { display: block; width: 100%; height: 100%; font-family: inherit; }
+.tc.cd .lid { transform-origin: 0 50%; }
+.tc.cd .lid .back { transform: rotateY(180deg); padding: 8% 7% 0; }
+.tc.cd .lid .back b { font-size: 5.6cqw; }
+.tc.cd .lid .back ol { columns: 1; font-size: 3.5cqw; line-height: 1.45; }
+.tc.cd.open .lid { transform: rotateY(-128deg); }
+.tc.cd .hinge { position: absolute; top: 0; bottom: 0; left: -3.2%; width: 3.2%; border-radius: 3px 0 0 3px; background: linear-gradient(90deg, #0b0b0b, #2b2b2b 60%, #151515); box-shadow: 0 30px 50px -26px rgba(0,0,0,.55); }
+.tc.cd .glass { border-radius: 3px; }
+.spine.tsp.cd { width: 22px; height: clamp(132px, 15vw, 168px); box-shadow: inset 0 0 0 1px rgba(0,0,0,.12), inset 3px 0 0 rgba(255,255,255,.18); }
+.spine.tsp.cd .t { font-size: 10.5px; }
+.spine.tsp.cd .y { font-size: 11px; }
+.tcard.cd img { max-width: 72%; max-height: 72%; }
+@media (max-width: 860px) { .tape-pg .tc.cd .case { width: 62%; } .tape-pg .tc.cd.open .case { transform: translateX(30%); } }

@@ -1,4 +1,4 @@
-/** The Tapes: the archive before 2005. Each entry is one cassette, as it was found. */
+/** The Tapes: the physical archive, before Spotify. Each entry is one cassette or one CD, as it was found. */
 
 export interface TapeTrack { artist: string; title: string }
 
@@ -18,7 +18,16 @@ export interface Tape {
   sides: { A: TapeTrack[]; B?: TapeTrack[] };
   incomplete?: boolean;   // tracklist still being transcribed
   playlistId?: string;    // Spotify, once created
+  /** Cassette (default) or compact disc. */
+  format?: "tape" | "cd";
+  /** For a CD that came in a set, e.g. "Disc 1 of 2". */
+  disc?: string;
+  /** Why it can't be on Spotify, when it can't. */
+  offSpotify?: string;
 }
+
+export const isCd = (x: Tape) => x.format === "cd";
+export const kind = (x: Tape) => (isCd(x) ? "CD" : "tape");
 
 const t = (artist: string, ...titles: string[]): TapeTrack[] => titles.map((title) => ({ artist, title }));
 
@@ -280,6 +289,102 @@ export const TAPES: Tape[] = [
         ...t("Big Star", "The Ballad of El Goodo", "Thirteen", "Give Me Another Chance"), ...t("Buckshot LeFonque", "Weary With Toil"),
       ],
     },
+  },
+
+  /* ——— The CDs ——— */
+  {
+    slug: "simpagra", format: "cd", cat: "C01", title: "Simpagra", year: 2007, circa: false,
+    dated: "Printed on the box: Simpatina 2007. The songs are the best of 2006.",
+    cover: "/images/tapes/simpagra.jpg", spine: { bg: "#1f3566", ink: "#ffffff" },
+    sides: { A: [
+      ...t("Peter Bjorn and John", "Young Folks"), ...t("My Morning Jacket", "Wordless Chorus"), ...t("The Kooks", "Ooh La"),
+      ...t("Phoenix", "Rally"), ...t("The Spinto Band", "Oh Mandy"), ...t("Josh Rouse", "His Majesty Rides"),
+      ...t("The Whitest Boy Alive", "Golden Cage"), ...t("El Cuarteto de Nos", "Yendo a la casa de Damián"),
+      ...t("Absentee", "We Should Never Have Children"), ...t("Arctic Monkeys", "Fake Tales of San Francisco"),
+      ...t("The Strokes & Eddie Vedder", "Mercy Mercy Me (The Ecology)"), ...t("The Twilight Singers", "Bonnie Brae"),
+      ...t("William Elliott Whitmore", "Dry"), ...t("ALO", "Pobrecito"), ...t("Fat Freddy's Drop", "Flashback"),
+      ...t("Nightmares on Wax", "You Wish"), ...t("Junior Boys", "Double Shadow"), ...t("Booka Shade", "Night Falls"),
+      ...t("Daft Punk", "Television Rules the Nation (Live)"),
+    ] },
+  },
+  {
+    slug: "recopilacion-2005", format: "cd", cat: "C02", title: "Recopilación 2005", year: 2005, circa: false,
+    dated: "Printed on the sleeve: 2005.",
+    cover: "/images/tapes/recopilacion-2005.jpg", spine: { bg: "#8cc152", ink: "#1e3b16" },
+    sides: { A: [
+      ...t("Kings of Convenience", "Misread"), ...t("The Long Winters", "When I Pretend to Fall"),
+      ...t("The Roots & Cody ChesnuTT", "Seed 2.0"), ...t("Kings of Leon", "Taper Jean Girl"), ...t("Mark Lanegan", "Wedding Dress"),
+      ...t("Kings of Leon", "Milk"), ...t("Wolfman & Peter Doherty", "For Lovers"), ...t("Eva", "Moon River"),
+      ...t("Feist", "One Evening"), ...t("Julieta Venegas", "Lento"), ...t("Alexkid", "Love We Have"),
+      ...t("Magnus", "Hunter/Collector"), ...t("Deep Dish", "Flashdance"), ...t("Mylo", "Drop the Pressure"),
+      ...t("Lazy Boy", "Police Dogs Bonfire"), ...t("Erlend Øye", "There Is a Light That Never Goes Out"),
+    ] },
+  },
+  {
+    slug: "one-label-no-records", format: "cd", disc: "Disc 1 of 2", cat: "C03", title: "One Label No Records", year: 2005, circa: true,
+    dated: "Dated by its newest songs: Tiga, Ada and Kasabian, 2004 and 2005. Disc 2 is still to be found.",
+    cover: "/images/tapes/one-label-no-records.jpg", spine: { bg: "#151515", ink: "#f4f1e6" }, incomplete: true,
+    sides: { A: [
+      ...t("2raumwohnung", "Sexy Girl"), ...t("Erlend Øye", "The Black Keys Work"), ...t("Codec & Flexor", "Beat Me"),
+      ...t("Tiga", "Pleasure from the Bass"), ...t("Scissor Sisters vs Tiga", "Comfortably Numb"),
+      ...t("Alter Ego", "Rocker (Blackstrobe Remix)"), ...t("Ada", "Lifedriver", "Each and Everyone"),
+      ...t("Mylo", "Drop the Pressure"), ...t("Kasabian", "Reason Is Treason"),
+    ] },
+  },
+  {
+    slug: "superanin", format: "cd", cat: "C04", title: "Superañín", year: 2005, circa: true,
+    dated: "Dated by its newest songs: Black Rebel Motorcycle Club, Antony and the Johnsons and Kings of Tomorrow, all 2005.",
+    cover: "/images/tapes/superanin.jpg", spine: { bg: "#f6d90f", ink: "#141414" },
+    sides: { A: [
+      ...t("Black Rebel Motorcycle Club", "Shuffle Your Feet"), ...t("Jack Johnson", "Never Know"), ...t("Ben Lee", "Catch My Disease"),
+      ...t("Sidonie", "Bohème"), ...t("Tahiti 80", "Big Day"), ...t("Josh Rouse", "Love Vibration"),
+      ...t("Nick Cave & The Bad Seeds", "Breathless"), ...t("Wilco", "Handshake Drugs"),
+      ...t("Black Rebel Motorcycle Club", "Weight of the World"), ...t("Antony and the Johnsons", "Fistful of Love"),
+      ...t("Celofunk", "Whole Lotta Love"), ...t("Big Boss Man", "Complicated Lady"),
+      ...t("Facto Delafé y las Flores Azules", "Mar el poder del mar"), ...t("Camille", "Ta douleur"),
+      ...t("Jamie Lidell", "A Little Bit More"), ...t("Kings of Tomorrow", "Thru"),
+      ...t("Tiga", "You Gonna Want Me", "Louder Than a Bomb"), ...t("Students from 3rd Grade", "Pé na estrada"),
+    ] },
+  },
+  {
+    slug: "puter-3", format: "cd", cat: "C05", title: "Puter 3", year: 2002, circa: true,
+    dated: "Dated by its newest songs: DJ Gregory and Alex Gopher, 2002.",
+    cover: "/images/tapes/puter-3.jpg", spine: { bg: "#f4f1e6", ink: "#141414" },
+    sides: { A: [
+      ...t("Fatboy Slim", "Satisfaction Skank"), ...t("Silicone Soul", "Chic-O-Laa"), ...t("DJ Gregory", "Tropical Soundclash"),
+      ...t("De La Soul", "All Good? (MJ Cole Remix)"), ...t("Alex Gopher & Demon", "Use Me"), ...t("—", "The Shell"),
+      ...t("Alexkid", "Strawberry Lane"), ...t("Losoul", "Overland"), ...t("Girls on Top", "I Wanna Dance with Numbers"),
+      ...t("Dove", "I'll Be Loving You"),
+    ] },
+  },
+  {
+    slug: "full-equipe", format: "cd", cat: "C06", title: "Full Equipe", year: 2003, circa: true,
+    dated: "Dated by its newest song: Luomo, The Present Lover, 2003.",
+    cover: "/images/tapes/full-equipe.jpg", spine: { bg: "#c8282e", ink: "#f4f1e6" },
+    sides: { A: [
+      ...t("Kruder & Dorfmeister", "Crack Commando (The A-Team)"), ...t("Luomo", "Diskonize Me"), ...t("Crazy Penis", "Omega Man"),
+      ...t("Madonna", "Nothing Really Matters (Kruder & Dorfmeister Remix)"), ...t("—", "Aquarius"), ...t("Baby Mammoth", "Ebb & Flow"),
+      ...t("Kings of Convenience", "The Weight of My Words (Four Tet Remix)"), ...t("Beth Orton", "Carmella (Four Tet Remix)"),
+    ] },
+  },
+  {
+    slug: "soul-samba", format: "cd", cat: "C07", title: "Soul Samba", year: 2001, circa: true,
+    dated: "Dated by its newest songs: Groove Armada and Safri Duo, 2001.",
+    cover: "/images/tapes/soul-samba.jpg", spine: { bg: "#0e4d43", ink: "#f4c542" },
+    sides: { A: [
+      ...t("4hero", "Starchaser (Masters at Work Remix)"),
+      ...t("Groove Armada", "My Friend (Peter Kruder vs Madrid de los Austrias Remix)"), ...t("Thievery Corporation", "Lebanese Blonde"),
+      ...t("YBU vs Rae & Christian", "Soul Magic"), ...t("Nightmares on Wax", "You Are Not Alone", "Finer (Alex Gopher Remix)"),
+      ...t("Sugababes", "Overload (Capoeira Twins Remix)"), ...t("Safri Duo", "Baya Baya"), ...t("Freedom Satellite", "Soul Samba"),
+      ...t("Madrid de los Austrias", "Viva la Evolution"),
+    ] },
+  },
+  {
+    slug: "puter-1", format: "cd", cat: "C08", title: "Puter 1", year: 2002, circa: true,
+    dated: "Dated by its one record: 2 Many DJ's, As Heard on Radio Soulwax Pt. 2, 2002.",
+    cover: "/images/tapes/puter-1.jpg", spine: { bg: "#f4f1e6", ink: "#141414" },
+    offSpotify: "This one is a DJ mix that was never released on Spotify.",
+    sides: { A: [...t("2 Many DJ's", "As Heard on Radio Soulwax Pt. 2", "The Charlatans vs Michael Jackson")] },
   },
 ];
 

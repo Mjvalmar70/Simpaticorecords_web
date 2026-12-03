@@ -2,11 +2,11 @@
 
 import { useRef, useState } from "react";
 import type { Tape } from "@/lib/tapes";
-import TapeCase from "./TapeCase";
+import Carrier from "./Carrier";
 import { usePlayer } from "./player/PlayerProvider";
 
-/** The tape on its own page: the cover first. Take it (hover, or tap) and the case opens;
- *  while it plays it stays open and the reels turn. */
+/** The tape or CD on its own page: the cover first. Take it (hover, or tap) and the case opens;
+ *  while it plays it stays open and the reels, or the disc, turn. */
 export default function TapeSleeve({ x }: { x: Tape }) {
   const { current } = usePlayer();
   const playing = !!x.playlistId && current?.playlistId === x.playlistId;
@@ -18,7 +18,7 @@ export default function TapeSleeve({ x }: { x: Tape }) {
       onPointerEnter={(e) => { if (e.pointerType === "mouse") setHeld(true); }}
       onPointerLeave={(e) => { if (e.pointerType === "mouse") setHeld(false); }}
       onClick={() => { if (kind.current !== "mouse") setHeld((h) => !h); }}>
-      <TapeCase x={x} playing={playing} open={held || playing} />
+      <Carrier x={x} playing={playing} open={held || playing} />
     </button>
   );
 }

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import TapeForm from "@/components/TapeForm";
-import { TAPES_SORTED, tapeCount, tapeDate } from "@/lib/tapes";
+import { TAPES_SORTED, isCd, tapeCount, tapeDate } from "@/lib/tapes";
 
 export const metadata: Metadata = {
   title: "The Tapes",
-  description: "Before 2005 the archive was physical: cassettes and CDs, made by hand since the mid-eighties. They are being found, dated and digitised.",
+  description: "Before Spotify the archive was physical: cassettes, then CDs, made by hand from the mid-eighties to 2007. They are being found, dated and digitised.",
 };
 
 export default function TapesPage() {
@@ -14,7 +14,7 @@ export default function TapesPage() {
       <section>
         <h1 className="big">The Tapes</h1>
         <p className="lede">
-          <b>Before 2005 the archive was physical:</b> cassettes and CDs, made by hand, the earliest probably from the mid-eighties.
+          <b>Before Spotify the archive was physical:</b> cassettes first, then CDs, made by hand from the mid-eighties to 2007.
           They are being dug out, dated and digitised. Most carry no date, so each one is dated by its newest song.
           {" "}{TAPES_SORTED.length} found so far.
         </p>
@@ -22,12 +22,12 @@ export default function TapesPage() {
       <div className="grid tapes-grid">
         {TAPES_SORTED.map((x) => (
           <Link key={x.slug} href={`/tapes/${x.slug}`}>
-            <span className="tcard">
+            <span className={`tcard${isCd(x) ? " cd" : ""}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={x.cover} alt="" loading="lazy" />
             </span>
             <p><b className="pt">{x.title}</b><span>{tapeDate(x)}</span></p>
-            <p className="pd">SR–{x.cat} · {tapeCount(x)} songs</p>
+            <p className="pd">SR–{x.cat} · {isCd(x) ? "CD" : "Tape"} · {tapeCount(x)} songs</p>
           </Link>
         ))}
       </div>
