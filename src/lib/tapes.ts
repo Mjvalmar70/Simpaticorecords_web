@@ -24,7 +24,12 @@ export interface Tape {
   disc?: string;
   /** Why it can't be on Spotify, when it can't. */
   offSpotify?: string;
+  /** Part of a numbered series whose covers belong together (Puter: PU · T · ER). */
+  series?: { name: string; part: number; of: number };
 }
+
+/** Parts of a series known to exist but not found yet: shown as a gap in the row. */
+export const MISSING: { series: string; part: number; title: string; cover: string }[] = [];
 
 export const isCd = (x: Tape) => x.format === "cd";
 export const kind = (x: Tape) => (isCd(x) ? "CD" : "tape");
@@ -347,7 +352,7 @@ export const TAPES: Tape[] = [
     ] },
   },
   {
-    slug: "puter-3", format: "cd", cat: "C05", title: "Puter 3", year: 2002, circa: true,
+    slug: "puter-3", format: "cd", series: { name: "Puter", part: 3, of: 3 }, cat: "C05", title: "Puter 3", year: 2002, circa: true,
     dated: "Dated by its newest songs: DJ Gregory and Alex Gopher, 2002.",
     cover: "/images/tapes/puter-3.jpg", spine: { bg: "#f4f1e6", ink: "#141414" },
     sides: { A: [
@@ -368,9 +373,9 @@ export const TAPES: Tape[] = [
     ] },
   },
   {
-    slug: "soul-samba", format: "cd", cat: "C07", title: "Soul Samba", year: 2001, circa: true,
+    slug: "puter-2", format: "cd", series: { name: "Puter", part: 2, of: 3 }, cat: "C07", title: "Puter 2", year: 2001, circa: true,
     dated: "Dated by its newest songs: Groove Armada and Safri Duo, 2001.",
-    cover: "/images/tapes/soul-samba.jpg", spine: { bg: "#0e4d43", ink: "#f4c542" },
+    cover: "/images/tapes/puter-2.jpg", spine: { bg: "#f4f1e6", ink: "#141414" },
     sides: { A: [
       ...t("4hero", "Starchaser (Masters at Work Remix)"),
       ...t("Groove Armada", "My Friend (Peter Kruder vs Madrid de los Austrias Remix)"), ...t("Thievery Corporation", "Lebanese Blonde"),
@@ -380,7 +385,7 @@ export const TAPES: Tape[] = [
     ] },
   },
   {
-    slug: "puter-1", format: "cd", cat: "C08", title: "Puter 1", year: 2002, circa: true,
+    slug: "puter-1", format: "cd", series: { name: "Puter", part: 1, of: 3 }, cat: "C08", title: "Puter 1", year: 2002, circa: true,
     dated: "Dated by its one record: 2 Many DJ's, As Heard on Radio Soulwax Pt. 2, 2002.",
     cover: "/images/tapes/puter-1.jpg", spine: { bg: "#f4f1e6", ink: "#141414" },
     offSpotify: "This one is a DJ mix that was never released on Spotify.",
@@ -389,7 +394,12 @@ export const TAPES: Tape[] = [
 ];
 
 /** Shelf order: undated first (far left), then by year, then by catalogue number. */
-export const TAPES_SORTED: Tape[] = [...TAPES].sort((a, b) => (a.year ?? 0) - (b.year ?? 0) || a.cat.localeCompare(b.cat));
+/** A series sits together, at the year of its earliest part, in part order. */
+const groupYear = (x: Tape) =>
+  x.series ? Math.min(...TAPES.filter((y) => y.series?.name === x.series!.name).map((y) => y.year ?? 0)) : (x.year ?? 0);
+const groupKey = (x: Tape) => (x.series ? `${x.series.name}` : x.cat);
+export const TAPES_SORTED: Tape[] = [...TAPES].sort((a, b) =>
+  groupYear(a) - groupYear(b) || groupKey(a).localeCompare(groupKey(b)) || (a.series?.part ?? 0) - (b.series?.part ?? 0));
 
 export const getTape = (slug: string) => TAPES.find((x) => x.slug === slug);
 export const tapeDate = (x: Tape) => (x.year === null ? "Undated" : `${x.circa ? "c. " : ""}${x.year}`);

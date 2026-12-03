@@ -285,3 +285,11 @@ ol.tl li.more { grid-template-columns: minmax(0, 1fr); color: var(--mute); borde
 .spine.tsp.cd .y { font-size: 11px; }
 .tcard.cd img { max-width: 72%; max-height: 72%; }
 @media (max-width: 860px) { .tape-pg .tc.cd .case { width: 62%; } .tape-pg .tc.cd.open .case { transform: translateX(30%); } }
+/* a series of CDs whose covers read as one word */
+.tapes-grid .series { grid-column: 1 / -1; }
+.series-h { margin: 0 0 14px; color: var(--mute); font-size: 14px; }
+.series-h b { color: var(--ink); margin-right: 6px; }
+.series-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); }
+.series-row .tcard { background: #eceae4; }
+.series-row .gap .tcard img { box-shadow: none; }
+.series-row .gap .pt { color: var(--mute); }
