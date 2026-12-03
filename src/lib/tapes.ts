@@ -325,7 +325,7 @@ export const TAPES: Tape[] = [
     dated: "Dated by its newest songs: Tiga, Ada and Kasabian, 2004 and 2005. Disc 2 is still to be found.",
     cover: "/images/tapes/one-label-no-records.jpg", spine: { bg: "#151515", ink: "#f4f1e6" }, incomplete: true,
     sides: { A: [
-      ...t("2raumwohnung", "Sexy Girl"), ...t("Erlend Øye", "The Black Keys Work"), ...t("Codec & Flexor", "Beat Me"),
+      ...t("2raumwohnung", "Sexy Girl (Tobi Neumann Meeting the Girls Remix)"), ...t("Erlend Øye", "The Black Keys Work"), ...t("Codec & Flexor", "Beat Me"),
       ...t("Tiga", "Pleasure from the Bass"), ...t("Scissor Sisters vs Tiga", "Comfortably Numb"),
       ...t("Alter Ego", "Rocker (Blackstrobe Remix)"), ...t("Ada", "Lifedriver", "Each and Everyone"),
       ...t("Mylo", "Drop the Pressure"), ...t("Kasabian", "Reason Is Treason"),
