@@ -293,3 +293,11 @@ ol.tl li.more { grid-template-columns: minmax(0, 1fr); color: var(--mute); borde
 .series-row .tcard { background: #eceae4; }
 .series-row .gap .tcard img { box-shadow: none; }
 .series-row .gap .pt { color: var(--mute); }
+@media (max-width: 860px) {
+  .tapes-grid .series .series-h { display: block; }
+  .series-h b { display: block; margin-bottom: 2px; }
+  .series-row { gap: 10px; }
+  .series-row a > p:first-of-type, .series-row .gap > p:first-of-type { display: block; }
+  .series-row a > p:first-of-type span { display: block; }
+  .tapes-grid .series-row .pd { display: none; }
+}
