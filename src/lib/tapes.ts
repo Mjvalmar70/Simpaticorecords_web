@@ -352,7 +352,7 @@ export const TAPES: Tape[] = [
     cover: "/images/tapes/puter-3.jpg", spine: { bg: "#f4f1e6", ink: "#141414" },
     sides: { A: [
       ...t("Fatboy Slim", "Satisfaction Skank"), ...t("Silicone Soul", "Chic-O-Laa"), ...t("DJ Gregory", "Tropical Soundclash"),
-      ...t("De La Soul", "All Good? (MJ Cole Remix)"), ...t("Alex Gopher & Demon", "Use Me"), ...t("—", "The Shell"),
+      ...t("De La Soul", "All Good? (MJ Cole Remix)"), ...t("Alex Gopher & Demon", "Use Me"), ...t("Alex Gopher", "The Shell"),
       ...t("Alexkid", "Strawberry Lane"), ...t("Losoul", "Overland"), ...t("Girls on Top", "I Wanna Dance with Numbers"),
       ...t("Dove", "I'll Be Loving You"),
     ] },
