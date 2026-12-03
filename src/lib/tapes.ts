@@ -328,7 +328,7 @@ export const TAPES: Tape[] = [
       ...t("2raumwohnung", "Sexy Girl (Tobi Neumann Meeting the Girls Remix)"), ...t("Erlend Øye", "The Black Keys Work"), ...t("Codec & Flexor", "Beat Me"),
       ...t("Tiga", "Pleasure from the Bass"), ...t("Scissor Sisters vs Tiga", "Comfortably Numb"),
       ...t("Alter Ego", "Rocker (Blackstrobe Remix)"), ...t("Ada", "Lifedriver", "Each and Everyone"),
-      ...t("Mylo", "Drop the Pressure"), ...t("Kasabian", "Reason Is Treason"),
+      ...t("Mylo", "Drop the Pressure"), ...t("Kasabian", "Reason Is Treason", "Processed Beats"),
     ] },
   },
   {
