@@ -368,7 +368,7 @@ export const TAPES: Tape[] = [
     cover: "/images/tapes/full-equipe.jpg", spine: { bg: "#c8282e", ink: "#f4f1e6" },
     sides: { A: [
       ...t("Kruder & Dorfmeister", "Crack Commando (The A-Team)"), ...t("Luomo", "Diskonize Me"), ...t("Crazy Penis", "Omega Man"),
-      ...t("Madonna", "Nothing Really Matters (Kruder & Dorfmeister Remix)"), ...t("—", "Aquarius"), ...t("Baby Mammoth", "Ebb & Flow"),
+      ...t("Madonna", "Nothing Really Matters (Kruder & Dorfmeister Remix)"), ...t("Kruder & Dorfmeister", "Aquarius"), ...t("Baby Mammoth", "Ebb & Flow"),
       ...t("Kings of Convenience", "The Weight of My Words (Four Tet Remix)"), ...t("Beth Orton", "Carmella (Four Tet Remix)"),
     ] },
   },
