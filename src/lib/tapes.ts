@@ -298,7 +298,7 @@ export const TAPES: Tape[] = [
 
   /* ——— The CDs ——— */
   {
-    slug: "simpagra", format: "cd", cat: "C01", title: "Simpagra", year: 2007, circa: false,
+    slug: "simpagra", format: "cd", playlistId: "7LVTAIOQl0IhakfA9g3RYe", cat: "C01", title: "Simpagra", year: 2007, circa: false,
     dated: "Printed on the box: Simpatina 2007. The songs are the best of 2006.",
     cover: "/images/tapes/simpagra.jpg", spine: { bg: "#1f3566", ink: "#ffffff" },
     sides: { A: [
@@ -313,7 +313,7 @@ export const TAPES: Tape[] = [
     ] },
   },
   {
-    slug: "recopilacion-2005", format: "cd", cat: "C02", title: "Recopilación 2005", year: 2005, circa: false,
+    slug: "recopilacion-2005", format: "cd", playlistId: "5zZjoV9lmKZGvV3xxE8UFG", cat: "C02", title: "Recopilación 2005", year: 2005, circa: false,
     dated: "Printed on the sleeve: 2005.",
     cover: "/images/tapes/recopilacion-2005.jpg", spine: { bg: "#8cc152", ink: "#1e3b16" },
     sides: { A: [
@@ -326,7 +326,7 @@ export const TAPES: Tape[] = [
     ] },
   },
   {
-    slug: "one-label-no-records", format: "cd", disc: "Disc 1 of 2", cat: "C03", title: "One Label No Records", year: 2005, circa: true,
+    slug: "one-label-no-records", format: "cd", playlistId: "3tCnLXJH561R3aOeGC3Vy5", disc: "Disc 1 of 2", cat: "C03", title: "One Label No Records", year: 2005, circa: true,
     dated: "Dated by its newest songs: Tiga, Ada and Kasabian, 2004 and 2005. Disc 2 is still to be found.",
     cover: "/images/tapes/one-label-no-records.jpg", spine: { bg: "#151515", ink: "#f4f1e6" }, incomplete: true,
     sides: { A: [
@@ -337,7 +337,7 @@ export const TAPES: Tape[] = [
     ] },
   },
   {
-    slug: "superanin", format: "cd", cat: "C04", title: "Superañín", year: 2005, circa: true,
+    slug: "superanin", format: "cd", playlistId: "0ou84bw0vVK3wjfqpfw2jw", cat: "C04", title: "Superañín", year: 2005, circa: true,
     dated: "Dated by its newest songs: Black Rebel Motorcycle Club, Antony and the Johnsons and Kings of Tomorrow, all 2005.",
     cover: "/images/tapes/superanin.jpg", spine: { bg: "#f6d90f", ink: "#141414" },
     sides: { A: [
@@ -352,7 +352,7 @@ export const TAPES: Tape[] = [
     ] },
   },
   {
-    slug: "puter-3", format: "cd", series: { name: "Puter", part: 3, of: 3 }, cat: "C05", title: "Puter 3", year: 2002, circa: true,
+    slug: "puter-3", format: "cd", playlistId: "1TzRsNjInxH21ZKQMPDoWc", series: { name: "Puter", part: 3, of: 3 }, cat: "C05", title: "Puter 3", year: 2002, circa: true,
     dated: "Dated by its newest songs: DJ Gregory and Alex Gopher, 2002.",
     cover: "/images/tapes/puter-3.jpg", spine: { bg: "#f4f1e6", ink: "#141414" },
     sides: { A: [
@@ -363,7 +363,7 @@ export const TAPES: Tape[] = [
     ] },
   },
   {
-    slug: "full-equipe", format: "cd", cat: "C06", title: "Full Equipe", year: 2003, circa: true,
+    slug: "full-equipe", format: "cd", playlistId: "7zFZdJN7761rpfUhjP6Rcg", cat: "C06", title: "Full Equipe", year: 2003, circa: true,
     dated: "Dated by its newest song: Luomo, The Present Lover, 2003.",
     cover: "/images/tapes/full-equipe.jpg", spine: { bg: "#c8282e", ink: "#f4f1e6" },
     sides: { A: [
@@ -373,7 +373,7 @@ export const TAPES: Tape[] = [
     ] },
   },
   {
-    slug: "puter-2", format: "cd", series: { name: "Puter", part: 2, of: 3 }, cat: "C07", title: "Puter 2", year: 2001, circa: true,
+    slug: "puter-2", format: "cd", playlistId: "5dnyNqWDkQ7SIQwLz84ZGs", series: { name: "Puter", part: 2, of: 3 }, cat: "C07", title: "Puter 2", year: 2001, circa: true,
     dated: "Dated by its newest songs: Groove Armada and Safri Duo, 2001.",
     cover: "/images/tapes/puter-2.jpg", spine: { bg: "#f4f1e6", ink: "#141414" },
     sides: { A: [
