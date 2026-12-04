@@ -307,7 +307,7 @@ export const TAPES: Tape[] = [
       ...t("The Whitest Boy Alive", "Golden Cage"), ...t("El Cuarteto de Nos", "Yendo a la casa de Damián"),
       ...t("Absentee", "We Should Never Have Children"), ...t("Arctic Monkeys", "Fake Tales of San Francisco"),
       ...t("The Strokes & Eddie Vedder", "Mercy Mercy Me (The Ecology)"), ...t("The Twilight Singers", "Bonnie Brae"),
-      ...t("William Elliott Whitmore", "Dry"), ...t("ALO", "Pobrecito"), ...t("Fat Freddy's Drop", "Flashback"),
+      ...t("William Elliott Whitmore", "Dry"), ...t("Animal Liberation Orchestra", "Pobrecito"), ...t("Fat Freddy's Drop", "Flashback"),
       ...t("Nightmares on Wax", "You Wish"), ...t("Junior Boys", "Double Shadow"), ...t("Booka Shade", "Night Falls"),
       ...t("Daft Punk", "Television Rules the Nation (Live)"),
     ] },
