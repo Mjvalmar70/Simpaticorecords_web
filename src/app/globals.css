@@ -301,3 +301,81 @@ ol.tl li.more { grid-template-columns: minmax(0, 1fr); color: var(--mute); borde
   .series-row a > p:first-of-type span { display: block; }
   .tapes-grid .series-row .pd { display: none; }
 }
+
+/* ── the crate: the shelf on the home page ───────────────────────────────────────────
+   Closed it is a wall of spines bending round you; touch it and the records fan out like a crate,
+   the one in front turning to face you; tap that one and it comes out of its sleeve. */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.crate { position: relative; overflow: hidden; --H: 300px; --S: 28px; }
+.crate-stage { position: relative; height: calc(var(--H) * 1.2); perspective: 1500px; perspective-origin: 50% 40%; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; outline: none; z-index: 1; }
+.crate-stage.drag { cursor: grabbing; }
+.crate-stage:focus-visible { box-shadow: inset 0 0 0 2px var(--ink); }
+.crate-floor { position: absolute; left: 0; right: 0; top: calc(var(--H) * .1 + var(--H) + 6px); height: 4px; background: var(--ink); z-index: 0; }
+.crate .rec { position: absolute; left: 50%; top: calc(var(--H) * .1); width: var(--S); height: var(--H); margin-left: calc(var(--S) / -2); transform-style: preserve-3d; will-change: transform; }
+.crate .rec > * { position: absolute; top: 0; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.crate .sp { left: 0; width: 100%; transform: translateZ(calc(var(--H) / 2)); background: var(--c-bg); color: var(--c-ink); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 10px 0 9px; font-stretch: 75%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08), inset 3px 0 0 rgba(255,255,255,.14); }
+.crate .sp .t { writing-mode: vertical-rl; font-size: calc(var(--S) * .44); font-weight: 600; white-space: nowrap; overflow: hidden; max-height: 76%; text-overflow: ellipsis; }
+.crate .sp .y { font-weight: 800; font-size: calc(var(--S) * .42); letter-spacing: -.02em; writing-mode: vertical-rl; }
+.crate .sp .k { font-size: calc(var(--S) * .3); font-weight: 700; opacity: .75; }
+.crate .cf { width: var(--H); left: calc(var(--S) / 2 - var(--H) / 2); background: var(--c-bg); overflow: hidden; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
+.crate .cf img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.crate .cf.l { transform: translateX(calc(var(--S) / -2)) rotateY(-90deg); }
+.crate .cf.r { transform: translateX(calc(var(--S) / 2)) rotateY(90deg); }
+.crate .cf::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,var(--shade,0)), rgba(0,0,0,calc(var(--shade,0) * .3))); pointer-events: none; }
+.crate .cf.r::after { background: linear-gradient(270deg, rgba(0,0,0,var(--shade,0)), rgba(0,0,0,calc(var(--shade,0) * .3))); }
+
+/* the black typographic sleeve of a year, on the shelf and out of it */
+.crate .cf, .crate-out .slv { container-type: size; }
+.ysl { position: absolute; inset: 0; background: #121212; color: #fff; display: flex; flex-direction: column; justify-content: space-between; padding: 7cqw; }
+.ysl .t { display: flex; justify-content: space-between; align-items: baseline; gap: 4cqw; font-size: 4.6cqw; line-height: 1.2; }
+.ysl .t b { font-weight: 700; } .ysl .t i { font-style: normal; opacity: .7; }
+.ysl .t em { flex: none; width: 4cqw; height: 4cqw; border-radius: 50%; background: var(--red); align-self: center; }
+.ysl .n { font-weight: 800; font-stretch: 125%; font-size: 30cqw; letter-spacing: -.06em; line-height: .8; margin-left: -1.5cqw; }
+
+.crate-read { display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; padding-top: 14px; min-height: 64px; }
+.crate-read b { font-stretch: 125%; font-weight: 800; font-size: 26px; letter-spacing: -.03em; }
+.crate-read span { color: var(--mute); }
+.crate-read button { border: 0; background: none; padding: 0; color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* the record out of its sleeve */
+.crate-out { position: fixed; inset: 0; z-index: 25; display: grid; place-items: center; }
+.crate-out .veil { position: absolute; inset: 0; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; transition: opacity .4s var(--ease); }
+.crate-out.on .veil { opacity: 1; }
+.crate-out .box { --A: min(34vw, 380px); position: relative; display: grid; grid-template-columns: auto minmax(0, 360px); gap: clamp(24px, 4vw, 56px); align-items: center; padding: 24px 24px 96px; max-width: 1100px; width: 100%; max-height: 100%; overflow: auto; opacity: 0; transform: translateY(16px); transition: opacity .45s var(--ease), transform .45s var(--ease); }
+.crate-out.on .box { opacity: 1; transform: none; }
+.crate-out .art { position: relative; width: var(--A); height: var(--A); margin-right: calc(var(--A) * .5); }
+.crate-out .slv { position: absolute; inset: 0; z-index: 2; background: var(--c-bg); box-shadow: 0 1px 2px rgba(0,0,0,.2), 0 40px 60px -30px rgba(0,0,0,.45); overflow: hidden; }
+.crate-out .slv img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.crate-out .media { position: absolute; z-index: 1; top: 4%; left: 4%; width: 92%; height: 92%; transition: transform .9s var(--ease) .15s; }
+.crate-out.on .media { transform: translateX(52%); }
+.crate-out .spin { position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; }
+.crate-out .art.year .spin .cv { width: 100%; height: 100%; background: transparent; }
+.crate-out .art.cd .spin { background: conic-gradient(from 30deg, #d9dde0, #f7f7f7, #c9cfd3, #eef0f1, #d2d6d9, #fafafa, #d9dde0); box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
+.crate-out .art.cd .lbl { position: absolute; inset: 16%; border-radius: 50%; background: var(--c-bg); display: grid; place-items: center; color: var(--c-ink); font-weight: 800; font-stretch: 80%; font-size: calc(var(--A) * .06); line-height: 1.05; text-align: center; padding: 8% 8% 26%; }
+.crate-out .art.cd .hole { position: absolute; left: 50%; top: 50%; width: 12%; height: 12%; margin: -6% 0 0 -6%; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+.crate-out .art.tape .media { top: 16%; height: 64%; }
+.crate-out .cas { position: absolute; inset: 0; border-radius: 6px; background: #171717; box-shadow: 0 20px 40px -24px rgba(0,0,0,.6); }
+.crate-out .cas .lab { position: absolute; left: 6%; right: 6%; top: 8%; height: 58%; border-radius: 3px; background: var(--c-bg); color: var(--c-ink); font-weight: 700; font-size: calc(var(--A) * .042); line-height: 1.25; padding: 4% 5%; overflow: hidden; }
+.crate-out .cas .win { position: absolute; left: 24%; right: 24%; top: 34%; height: 22%; border-radius: 999px; background: #0d0d0d; }
+.crate-out .cas .reel { position: absolute; top: 35%; width: 14%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #141414 0 28%, #efede7 30% 46%, transparent 48%); }
+.crate-out .cas .reel.a { left: 29%; } .crate-out .cas .reel.b { right: 29%; }
+.crate-out .info .k { margin: 0; font-size: 13px; color: var(--mute); font-weight: 600; letter-spacing: .02em; }
+.crate-out .info h2 { margin: 8px 0 6px; font-weight: 800; font-stretch: 125%; font-size: clamp(28px, 3.4vw, 44px); letter-spacing: -.035em; line-height: .98; }
+.crate-out .info .mm { margin: 0; color: var(--mute); }
+.crate-out .info ol { margin: 18px 0 0; padding: 0; list-style: none; counter-reset: t; font-size: 15px; }
+.crate-out .info li { counter-increment: t; padding: 7px 0; border-top: 1px solid var(--line); display: flex; gap: 12px; }
+.crate-out .info li::before { content: counter(t, decimal-leading-zero); color: var(--mute); font-size: 12px; padding-top: 2px; }
+.crate-out .info li span { color: var(--mute); }
+.crate-out .btns { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; align-items: center; }
+.crate-out .btns .play { margin: 0 12px 0 0; }
+.crate-out .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; text-decoration: none; font-size: 15px; }
+.crate-out .btn.o { background: none; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+@media (max-width: 760px) {
+  .crate-out .box { --A: min(52vw, 260px); grid-template-columns: 1fr; justify-items: center; gap: 20px; padding: 72px 20px 110px; align-self: stretch; align-content: start; }
+  .crate-out .art { margin-right: calc(var(--A) * .42); }
+  .crate-out.on .media { transform: translateX(42%); }
+  .crate-out .info { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .crate-out .media, .crate-out .box, .crate-out .veil { transition: none; } }
+.intro .crate { animation: fadeUp .9s var(--ease) .5s both; }
+.intro .crate-read { animation: none; }
