@@ -296,6 +296,25 @@ export const TAPES: Tape[] = [
     },
   },
 
+  {
+    slug: "empieza-el-xiglo", cat: "T17", title: "Empieza el xiglo con energía", year: 2001, circa: true,
+    dated: "The century in the title and its newest songs, Zero 7 and Shantel, place it at the turn of the 2000s, around 2001.",
+    note: "One of the New Year tapes: Empieza el año con energía.",
+    cover: "/images/tapes/empieza-el-xiglo.jpg", spine: { bg: "#bfe3cd", ink: "#c8263f" },
+    sides: {
+      A: [
+        ...t("Kevin Yost", "She Only Knew"), ...t("Glenn Underground", "7th & Rhodes"),
+        ...t("Soul Quality Quartet", "Toda Terça Feira (Jazzanova Remix)"), ...t("Marschmellows", "Soulpower (Jazzanova Rework)"),
+        ...t("Glenn Underground", "Fly With Me", "Head of House"), ...t("Kevin Yost", "Starry Night"),
+      ],
+      B: [
+        ...t("Zero 7", "Distractions"), ...t("Terranova", "Chase the Blues"), ...t("A Guy Called Gerald", "Humanity"),
+        ...t("Shantel", "Great Delay"), ...t("Amalgamation of Soundz", "Enchant Me"), ...t("Mr. Scruff", "Honeydew"),
+        ...t("Urban Species", "Blanket"),
+      ],
+    },
+  },
+
   /* ——— The CDs ——— */
   {
     slug: "simpagra", format: "cd", playlistId: "7LVTAIOQl0IhakfA9g3RYe", cat: "C01", title: "Simpagra", year: 2007, circa: false,
@@ -390,6 +409,67 @@ export const TAPES: Tape[] = [
     cover: "/images/tapes/puter-1.jpg", spine: { bg: "#f4f1e6", ink: "#141414" },
     offSpotify: "This one is a DJ mix that was never released on Spotify.",
     sides: { A: [...t("2 Many DJ's", "As Heard on Radio Soulwax Pt. 2", "The Charlatans vs Michael Jackson")] },
+  },
+  {
+    slug: "empieza-el-ano-2002", format: "cd", cat: "C09", title: "Empieza el año con energía 2002", year: 2002, circa: false,
+    dated: "Printed on the sleeve and written on the disc: 2002. The songs are the best of 2001.",
+    note: "One of the New Year CDs: Empieza el año con energía.",
+    cover: "/images/tapes/empieza-el-ano-2002.jpg", spine: { bg: "#ededeb", ink: "#3c3c3c" },
+    sides: { A: [
+      ...t("The Charlatans", "A Man Needs to Be Told"), ...t("Super Furry Animals", "Juxtapozed with U"), ...t("Télépopmusik", "Breathe"),
+      ...t("GusGus", "Very Important People"), ...t("Sade", "By Your Side (Ben Watt Remix)"), ...t("4hero", "Starchaser"),
+      ...t("The Beta Band", "Squares"), ...t("Rae & Christian", "Salvation"), ...t("Zero 7", "The Waiting Line"),
+      ...t("GusGus", "Earl Grey"), ...t("Losoul", "Taste Not Waste"),
+    ] },
+  },
+  {
+    slug: "empieza-el-ano-2004", format: "cd", cat: "C10", title: "Empieza el año con energía 2004", year: 2004, circa: true,
+    dated: "No year on the sleeve. Its newest songs, The White Stripes and Kings of Leon, are from 2003: made to start 2004.",
+    note: "One of the New Year CDs: Empieza el año con energía.",
+    cover: "/images/tapes/empieza-el-ano-2004.jpg", spine: { bg: "#1d1c1e", ink: "#f4f1e6" },
+    sides: { A: [
+      ...t("Mala Rodríguez", "Como el ruido del mar", "Lo fácil cae ligero"), ...t("Beth Orton", "Carmella (Four Tet Remix)"),
+      ...t("J Walk", "Soul Vibration"), ...t("The White Stripes", "Cold Cold Night"), ...t("Kings of Leon", "Molly's Chambers"),
+      ...t("Audio Bullys", "I Go to Your House"), ...t("Luomo", "The Present Lover"), ...t("Ricardo Villalobos", "Waiworinao"),
+      ...t("Kings of Tomorrow", "Vibes"), ...t("Marques Wyatt", "Departure"), ...t("Alexkid", "Jazz Course"),
+      ...t("The White Stripes", "Seven Nation Army (Il Niño Remix)"),
+    ] },
+  },
+  {
+    slug: "vol-2004", format: "cd", cat: "C11", title: "Simpático Records Vol 2004", year: 2004, circa: false,
+    dated: "Printed on the cover: Vol 2004.",
+    cover: "/images/tapes/vol-2004.jpg", spine: { bg: "#d4e6f0", ink: "#141414" },
+    sides: { A: [
+      ...t("Deodato", "Also Sprach Zarathustra"), ...t("Lalo Schifrin", "Jim on the Move"), ...t("La Lupe", "Fever"),
+      ...t("José Feliciano", "Satisfaction"), ...t("Willie Hutch", "Brother's Gonna Work It Out"), ...t("Sly & The Family Stone", "Family Affair"),
+      ...t("The Jackson 5", "ABC"), ...t("Beyoncé vs Sly & The Family Stone", "Crazy in Love"), ...t("Sade", "By Your Side (The Neptunes Remix)"),
+      ...t("The Jackson 5", "Get It Together (4hero Remix)"), ...t("OutKast", "Hey Ya!"), ...t("Erykah Badu", "A Boodoo Thang"),
+      ...t("Willie Bobo", "Spanish Grease"), ...t("Ella Fitzgerald", "Slap That Bass"), ...t("Yonderboy", "Cantaloupe Island"),
+    ] },
+  },
+  {
+    slug: "32", format: "cd", cat: "C12", title: "32", year: 2002, circa: true,
+    dated: "Dated by its newest songs: Cornershop, Handcream for a Generation, 2002.",
+    note: "A birthday CD: thirty-two.",
+    cover: "/images/tapes/32.jpg", spine: { bg: "#141213", ink: "#f2c6d1" },
+    sides: { A: [
+      ...t("Cornershop", "Music Plus 1"), ...t("Étienne de Crécy", "Am I Wrong", "Scratched"), ...t("Röyksopp", "Poor Leno"),
+      ...t("Cornershop", "Slip the Drummer One"), ...t("Dimitri From Paris", "Groove EP", "Brazil Over Zurich"),
+      ...t("Kings of Tomorrow", "Finally"), ...t("Silicone Soul", "Right On"), ...t("Circulation", "Turquoise"),
+      ...t("Green Velvet", "La La Land"), ...t("Fischerspooner", "Emerge"), ...t("Beige", "Knights of the Jaguar"),
+    ] },
+  },
+  {
+    slug: "35-no-son-nada", format: "cd", cat: "C13", title: "35 no son nada", year: 2005, circa: true,
+    dated: "Dated by its newest song: LCD Soundsystem, Too Much Love, 2005.",
+    note: "A birthday CD: thirty-five is nothing.",
+    cover: "/images/tapes/35-no-son-nada.jpg", spine: { bg: "#f2f1ec", ink: "#141414" },
+    sides: { A: [
+      ...t("Ben Lee", "Catch My Disease"), ...t("Jack Johnson", "Never Know"), ...t("Wilco", "Handshake Drugs"),
+      ...t("Donavon Frankenreiter", "It Don't Matter"), ...t("Jack Johnson", "Gone"), ...t("Josele Santiago", "Olé papá"),
+      ...t("Jack Johnson", "Flake"), ...t("Sia", "Breathe Me"), ...t("Codec & Flexor", "She"), ...t("Kasabian", "Processed Beats"),
+      ...t("LCD Soundsystem", "Too Much Love"), ...t("Le Tigre", "Deceptacon"), ...t("Ada", "Each and Everyone"),
+    ] },
   },
 ];
 
