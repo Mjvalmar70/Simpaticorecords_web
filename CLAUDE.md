@@ -1,59 +1,91 @@
-# Simpático Records — Project Specs
+# Simpático Records — notas técnicas
+
+Para qué es la web, cómo se publica y cómo entra una cinta nueva: `../SPEC.md` (fuera del repositorio).
 
 ## Stack
-- **Framework:** Next.js 14 (App Router)
-- **CMS:** Sanity v3 (project ID: `zjswviqf`, dataset: `production`)
-- **Styling:** Tailwind CSS
-- **Animations:** Framer Motion
-- **Fonts:** Playfair Display (títulos) + DM Sans (cuerpo, labels, botones)
-- **Email:** Resend (transactional + audience)
+- **Framework:** Next.js 14 (App Router), desplegado en Vercel. Producción = rama `main`.
+- **Estilos:** CSS propio en `src/app/globals.css` (sin clases Tailwind en las páginas; Tailwind sigue instalado).
+- **Tipografía:** solo Archivo (Google Fonts, ejes `wdth` y `wght`).
+- **Datos:** en el código (`src/lib/archive.ts`, `src/lib/tapes.ts`), no en Sanity. Sanity (`zjswviqf` / `production`) sigue en `/studio`, sin uso.
+- **Correo:** Resend (`/api/contact`, `/api/subscribe`).
 - **Repo:** https://github.com/Mjvalmar70/Simpaticorecords_web
-- **Deploy:** Vercel ✓ (live)
 
 ---
 
-## Design System (rediseño nov 2026)
+## Diseño (rediseño nov 2026)
 
 Idea: la estantería del sello. Cada año es un lomo (grosor = nº de canciones); al sacarlo, la funda con sus notas.
 
 - Fondo blanco puro, tinta `#121212`, un solo acento rojo `#e5361b` que solo se enciende con lo que suena. Modo oscuro automático.
-- Tipografía: solo Archivo (Google Fonts, ejes wdth y wght): condensada en lomos, expandida y 800 en años y títulos.
-- Estilos en `src/app/globals.css` (CSS propio, sin clases Tailwind en las páginas).
-- Portadas: `src/components/Cover.tsx`. Sistema activo en `COVER_SYSTEM` (`src/lib/site.ts`): `groove` (por defecto), `spectrum` o `found`.
-- Reproductor persistente: `src/components/player/PlayerProvider.tsx` (Spotify iFrame API).
+- Archivo condensada en lomos, expandida y 800 en años y títulos.
+- Portadas de los años: `Cover.tsx`, sistema activo en `COVER_SYSTEM` (`src/lib/site.ts`): `groove` (por defecto), `spectrum` o `found`.
+- Descartado (dic 2026): la home como caja de discos (rama `the-crate`, no se publica).
 
 ---
 
-## Arquitectura de rutas
+## Rutas
 
 ```
-/                          → Home: estantería de lomos + índice de moods y styles
+/                          → Home: título, disco al frente, estantería (cintas y CDs + años), índice de moods y styles
 /collections               → El archivo: todas las portadas
 /collections/archive-YYYY  → Página de un año: portada, notas (tracklist), reproducir
 /moods, /moods/[slug]      → Moods
 /styles, /styles/[slug]    → Styles
-/tapes                     → The Tapes + formulario (→ /api/contact)
+/tapes                     → The Tapes (cintas y CDs; series juntas) + formulario (→ /api/contact)
+/tapes/[slug]              → Una cinta o un CD: caja que se abre, listado por caras, reproducir
 /about                     → About
 /studio                    → Sanity Studio
 /archive → /collections; /drops y /merch → / (segunda fase)
 ```
 
-**Datos:** las páginas públicas leen de `src/lib/archive.ts` (playlists, duraciones y tracklists sacados de Spotify), no de Sanity. Para añadir 2026: una entrada más en `YEARS`.
+---
+
+## Datos
+
+### `src/lib/archive.ts`
+`YEARS` (playlist, nº de canciones, duraciones, tracklist), `MOODS`, `STYLES`. Para añadir 2026: una entrada más en `YEARS` (sacada de Spotify).
+
+### `src/lib/tapes.ts`
+`TAPES`: una entrada por cinta o CD, en el orden en que llegaron.
+
+| Campo | Notas |
+|---|---|
+| `slug` | URL `/tapes/<slug>` y nombre de la portada `public/images/tapes/<slug>.jpg` |
+| `cat` | `T01…` cintas, `C01…` CDs |
+| `title`, `year`, `circa` | `year: null` si no se puede fechar; `circa` si es aproximado |
+| `dated` | una línea: cómo se fechó |
+| `note` | opcional: para quién era, de qué serie es… |
+| `cover`, `spine` | portada y colores del lomo (`bg`, `ink`) |
+| `sides` | `{ A: [...], B?: [...] }` con el helper `t(artista, ...títulos)` |
+| `playlistId` | id de la lista de Spotify ("The Tapes · <título>"); sin él la página dice "On Spotify soon" |
+| `format` | `"cd"` (por defecto, cinta) |
+| `disc`, `series`, `offSpotify`, `incomplete` | opcionales |
+
+`TAPES_SORTED`: sin fecha a la izquierda, luego por año; una serie se agrupa en el año de su primera parte. `MISSING`: partes de una serie que se sabe que existen pero no han aparecido (hueco en la fila).
+
+---
+
+## Componentes clave
+- `HomeShelf.tsx` — home: título, disco al frente (`SpinningCover` para un año, `Carrier` para una cinta o un CD) y la estantería de lomos.
+- `Carrier.tsx` → `TapeCase.tsx` (caja de casete que se abre) o `CdCase.tsx` (caja de CD).
+- `TapeSleeve.tsx`, `YearSleeve.tsx` — notas interiores.
+- `PlaylistPage.tsx` — fichas de moods y styles.
+- `player/PlayerProvider.tsx` + `player/PlayButton.tsx` — reproductor persistente (Spotify iFrame API). `PlayButton` recibe `item={{ playlistId, title, meta, year? }}`.
+- `TapeForm.tsx` — formulario de The Tapes (con foto).
 
 ---
 
 ## API Routes
 
-### `/api/subscribe` — POST
-Añade email a audiencia Resend + envía notificación interna.
+### `/api/contact` — POST
+Notificación interna con los datos del formulario de The Tapes (y la foto, si la hay).
 ```json
-{ "email": "...", "tag": "drops | merch-waitlist" }
+{ "name": "...", "email": "...", "what": "...", "memory": "...", "photo": { "name": "...", "data": "<base64>" } }
 ```
 
-### `/api/contact` — POST
-Envía email de notificación interna con datos del formulario de tapes.
+### `/api/subscribe` — POST (segunda fase)
 ```json
-{ "name": "...", "email": "...", "what": "...", "memory": "..." }
+{ "email": "...", "tag": "drops | merch-waitlist" }
 ```
 
 **Sender:** `Simpático Records <hello@simpaticorecords.com>` (dominio verificado en Resend; DNS en Cloudflare)
@@ -61,45 +93,9 @@ Envía email de notificación interna con datos del formulario de tapes.
 
 ---
 
-## Sanity — Schemas
+## Playlists de Spotify (moods y styles)
 
-### collection
-| Campo | Tipo | Notas |
-|-------|------|-------|
-| title | string | "The best of 2025 by simpaticorecords" |
-| slug | slug | "archive-2025" |
-| year | number | |
-| shortDescription | text | |
-| spotifyUrl | url | URL directa de Spotify |
-| embedCode | text | Embed URL (generada desde spotifyUrl con toEmbedUrl()) |
-| featured | boolean | Solo 2020 = true |
-
-### mood
-| Campo | Tipo | Notas |
-|-------|------|-------|
-| title | string | |
-| slug | slug | |
-| shortDescription | text | |
-| spotifyUrl | url | ✓ |
-| embedCode | text | |
-
-### style
-| Campo | Tipo | Notas |
-|-------|------|-------|
-| title | string | |
-| slug | slug | |
-| shortDescription | text | |
-| spotifyUrl | url | ✓ |
-| embedCode | text | |
-
----
-
-## Contenido en Sanity
-
-### Collections (21) ✓ Completo
-2025, 2024, 2023, 2022, 2021, 2020 (featured), 2019, 2018, 2017, 2016, 2015, 2014, 2013, 2012, 2011, 2010, 2009, 2008, 2007, 2006, 2005
-
-### Moods (7) ✓ Completo
+### Moods (7)
 | Slug | Título | Spotify URL |
 |------|--------|-------------|
 | electronic-winter | Electronic Winter Mood | https://open.spotify.com/playlist/049Jod6fjgM4N4Gv3tbLCo |
@@ -110,7 +106,7 @@ Envía email de notificación interna con datos del formulario de tapes.
 | running | Running | https://open.spotify.com/playlist/26h2BSQWp0G3PBXN1KEWZC |
 | runningmal | Runningmal | https://open.spotify.com/playlist/60nhzjcgzs02LA5dD4Moav |
 
-### Styles (18) ✓ Completo
+### Styles (18)
 | Slug | Título | Spotify URL |
 |------|--------|-------------|
 | acid-jazz | Acid Jazz | https://open.spotify.com/playlist/1L0DtnYAMtf5xSVLhOZxXK |
@@ -136,81 +132,26 @@ Envía email de notificación interna con datos del formulario de tapes.
 
 ## Imágenes
 
-Todas las imágenes son locales en `/public/images/`:
-
 ```
-/public/images/collections/   → {year}.png  (2005–2025, todos los años)
-/public/images/moods/         → {slug}.png  (7 moods)
-/public/images/styles/        → {slug}.png  (18 estilos)
+/public/images/collections/   → {year}.png  (2005–2025)
+/public/images/moods/         → {slug}.png
+/public/images/styles/        → {slug}.png
+/public/images/tapes/         → {slug}.jpg  (portadas rehechas de cintas y CDs)
 ```
-
-Las imágenes se asignan en código por slug/año — no se suben a Sanity.
-
----
-
-## Componentes clave
-
-### `HeroCursorTrail`
-- Hero fullscreen con efecto trail al mover el cursor
-- Imágenes del trail: mezcla de collections + moods + styles (25 imágenes en rotación)
-- Throttle: 320ms, max 4 imágenes en pantalla, fade 1600ms
-- Título y botones se desvanecen al hacer scroll (`useScroll` + `useTransform`)
-- Mobile: grid estático de 3 imágenes
-
-### `CollectionCard`
-- Muestra imagen de portada + año + hover con "Listen on Spotify"
-- El título visible es solo el año (`displayTitle = String(collection.year)`)
-
-### `MoodCard`
-- Misma estructura que CollectionCard
-- Imagen desde `/public/images/moods/{slug}.png`
-
-### `SpotifyEmbed`
-- Recibe `embedUrl` generada con `toEmbedUrl()` desde `src/lib/data.ts`
-- Convierte `open.spotify.com/playlist/` → `open.spotify.com/embed/playlist/`
-- Soporta también URLs de álbum (`/album/`)
-- Muestra iframe + botón "Open on Spotify ↗"
-
----
-
-## Utilidades — `src/lib/data.ts`
-
-- `toEmbedUrl(url)` — convierte URL de Spotify a embed URL
-- `gradientBySlug` — mapa de gradientes oscuros por slug de colección (2005–2025)
-- Interfaces: `Collection`, `Mood`, `Style`
-- Constantes: `SPOTIFY_PLACEHOLDER`, `SPOTIFY_EMBED_PLACEHOLDER`, `MANIFESTO`
-
----
-
-## Pendiente
-
-- [x] Dominio `simpaticorecords.com` verificado en Resend; sender `hello@simpaticorecords.com`
-- [ ] Añadir Spotify URLs a las colecciones en Sanity (actualmente usan placeholder)
-- [ ] Contenido real para /tapes (cassettes y CDs históricos)
-- [ ] Contenido real para /merch (cuando haya producto)
 
 ---
 
 ## Comandos útiles
 
 ```bash
-# Dev
-npm run dev
-
-# Build
-npm run build
-
-# Limpiar caché y reiniciar (cuando hay errores de módulo)
-rm -rf .next && npm run dev
-
-# Deploy manual a Vercel
-vercel --prod
+npm run dev            # desarrollo
+npm run build          # comprobar antes de subir
+rm -rf .next && npm run dev   # si hay errores de módulo
 ```
 
 ## Git
-- Repo: https://github.com/Mjvalmar70/Simpaticorecords_web
-- Branch principal: `main`
-- Checkpoint pre-refactor UX: `ed0d414`
+- Producción: `main`. Cada cambio en una rama nueva → vista previa en Vercel → `git push origin <rama>:main`.
+- Ramas de trabajo: `the-tapes`, `the-cds` (ya en `main`), `energia` (serie "Empieza el año con energía"), `the-crate` (descartada).
 
 ## Vercel — Variables de entorno
 ```
@@ -220,3 +161,5 @@ NEXT_PUBLIC_SANITY_API_VERSION = 2024-01-01
 RESEND_API_KEY                = (solo en Vercel — nunca en el repo)
 RESEND_AUDIENCE_ID            = 323783cc-ac1a-4235-8849-3c96513ac738
 ```
+
+*Actualizado el 8 dic 2026.*
