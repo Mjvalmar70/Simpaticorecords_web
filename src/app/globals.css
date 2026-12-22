@@ -301,3 +301,33 @@ ol.tl li.more { grid-template-columns: minmax(0, 1fr); color: var(--mute); borde
   .series-row a > p:first-of-type span { display: block; }
   .tapes-grid .series-row .pd { display: none; }
 }
+
+/* New release (home) and Side A (merch) */
+.release-tag { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 15px; font-weight: 600; }
+.release-tag i { width: 12px; height: 12px; border-radius: 50%; background: var(--red); flex: none; }
+.release { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: clamp(48px, 6vw, 88px) 0; }
+.release.has-reel { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+.release .ext.first, .m-end .ext.first { margin-left: 24px; }
+.reel { justify-self: end; width: min(100%, 380px); }
+.reel iframe { display: block; width: 100%; height: 680px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); }
+.readout em.new { font-style: normal; font-size: 13px; font-weight: 600; color: #fff; background: var(--red); padding: 3px 9px; border-radius: 99px; align-self: center; }
+.merch .m-hero { display: block; width: 100%; height: auto; margin-top: clamp(28px, 4vw, 56px); }
+.m-fam { padding-top: clamp(48px, 6vw, 88px); }
+.m-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 24px; flex-wrap: wrap; border-bottom: 2px solid var(--ink); padding-bottom: 12px; }
+.m-head .h2 { margin: 0; }
+.m-head p { margin: 0; font-size: 15px; }
+.m-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); margin-top: clamp(20px, 2.4vw, 32px); }
+.m-piece { margin: 0; }
+.m-piece img, .m-swatch { display: block; width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; }
+.m-swatch { background: var(--sw); color: var(--sw-ink); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; }
+.m-swatch b { font-stretch: 125%; font-weight: 800; font-size: clamp(22px, 2.6vw, 34px); letter-spacing: -.03em; }
+.m-swatch small { font-size: 13px; opacity: .8; }
+.m-piece figcaption { margin-top: 12px; display: grid; gap: 2px; font-size: 14px; color: var(--mute); }
+.m-piece figcaption b { color: var(--ink); font-stretch: 125%; font-weight: 800; font-size: 20px; letter-spacing: -.03em; }
+.m-end { padding-block: clamp(48px, 6vw, 88px); }
+@media (max-width: 760px) {
+  .release.has-reel { grid-template-columns: minmax(0, 1fr); }
+  .reel { justify-self: start; }
+  .m-grid { grid-template-columns: minmax(0, 1fr); }
+  .release .ext, .m-end .ext.first { margin-left: 0; display: block; margin-top: 8px; }
+}

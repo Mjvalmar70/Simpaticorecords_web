@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { CoverSystem, Year } from "@/lib/archive";
 import { hm, totalSeconds, yearSlug, yy } from "@/lib/archive";
-import { COVER_SYSTEM } from "@/lib/site";
+import { COVER_SYSTEM, RELEASE, isReleaseOn } from "@/lib/site";
 import { TAPES_SORTED, isCd, kind, tapeCount, tapeDate, type Tape } from "@/lib/tapes";
 import Carrier from "./Carrier";
 import { spectrumColor } from "./Cover";
@@ -85,6 +85,7 @@ export default function HomeShelf({ years }: { years: Year[] }) {
           <span>A {kind(tape)}, {tapeDate(tape)}. {tapeCount(tape)} songs. Opens with {tape.sides.A[0].title}, {tape.sides.A[0].artist}.</span>
         </>) : (<>
           <b>{cur.year}</b>
+          {cur.year === RELEASE.year && isReleaseOn() && <em className="new">New release</em>}
           <span>{cur.songs} songs, {hm(totalSeconds(cur))}. Opens with {cur.tracks[0].title}, {cur.tracks[0].artist}.</span>
         </>)}
       </div>

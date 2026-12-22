@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "Simpático Records doesn't release records. It builds an archive: every year since the early eighties, one compilation of the songs that sounded best. First tapes, then CDs, now Spotify.",
   openGraph: {
     title: "Simpático Records",
-    description: "One label. Not records. Twenty-one years of compilations, on one shelf.",
+    description: "One label. Not records. Twenty-two years of compilations, on one shelf.",
     type: "website",
   },
 };

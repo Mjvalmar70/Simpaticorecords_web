@@ -1,11 +1,13 @@
 import Link from "next/link";
 import HomeShelf from "@/components/HomeShelf";
+import NewRelease from "@/components/NewRelease";
 import { MOODS, STYLES, YEARS } from "@/lib/archive";
 
 export default function HomePage() {
   return (
     <>
       <HomeShelf years={YEARS} />
+      <NewRelease />
 
       <section className="wrap index">
         <div>

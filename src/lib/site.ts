@@ -15,3 +15,18 @@ export const contactEmailHref = `mailto:${siteContact.email}`;
 // "spectrum" (one colour per year) or "found" (the photographs, edited).
 import type { CoverSystem } from "./archive";
 export const COVER_SYSTEM: CoverSystem = "groove";
+
+// The year's release, highlighted on the home until `until` (checked at build time:
+// Vercel rebuilds on every push). `reel` is the Instagram reel's link; empty = no reel yet.
+export const RELEASE = {
+  year: 2026,
+  until: "2027-02-01",
+  reel: "",
+};
+export const isReleaseOn = () => new Date() < new Date(RELEASE.until);
+
+/** Instagram post or reel link → its embed address. */
+export const reelEmbed = (url: string) => {
+  const m = url.match(/instagram\.com\/(?:[^/]+\/)?(reel|p)\/([A-Za-z0-9_-]+)/);
+  return m ? `https://www.instagram.com/${m[1]}/${m[2]}/embed` : "";
+};
