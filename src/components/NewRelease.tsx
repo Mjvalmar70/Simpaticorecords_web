@@ -6,9 +6,9 @@ import { RELEASE, isReleaseOn, reelEmbed } from "@/lib/site";
 /** Home: the year just pressed, with its film from Instagram when there is one. */
 export default function NewRelease() {
   const r = getYear(RELEASE.year);
-  if (!r || !isReleaseOn()) return null;
-  const T = totalSeconds(r);
   const embed = reelEmbed(RELEASE.reel);
+  if (!r || !isReleaseOn() || !embed) return null;
+  const T = totalSeconds(r);
   const first = r.tracks[0], last = r.tracks[r.tracks.length - 1];
   return (
     <section className={`wrap release${embed ? " has-reel" : ""}`} aria-labelledby="release-h">

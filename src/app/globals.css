@@ -331,3 +331,9 @@ ol.tl li.more { grid-template-columns: minmax(0, 1fr); color: var(--mute); borde
   .m-grid { grid-template-columns: minmax(0, 1fr); }
   .release .ext, .m-end .ext.first { margin-left: 0; display: block; margin-top: 8px; }
 }
+.hero .big.rel { font-size: clamp(44px, 6.8vw, 108px); }
+.hero .release-tag { margin-bottom: 18px; }
+.hero .play { margin-top: 22px; }
+.hero .ext.first { margin-left: 24px; }
+.spine.new { --sp-bg: var(--red) !important; --sp-line: var(--red) !important; }
+@media (max-width: 760px) { .hero .ext, .hero .ext.first { display: block; margin: 8px 0 0; } }

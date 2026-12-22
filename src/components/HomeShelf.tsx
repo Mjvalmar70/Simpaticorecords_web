@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { CoverSystem, Year } from "@/lib/archive";
-import { hm, totalSeconds, yearSlug, yy } from "@/lib/archive";
+import { getYear, hm, spotifyUrl, totalSeconds, yearSlug, yy } from "@/lib/archive";
 import { COVER_SYSTEM, RELEASE, isReleaseOn } from "@/lib/site";
 import { TAPES_SORTED, isCd, kind, tapeCount, tapeDate, type Tape } from "@/lib/tapes";
 import Carrier from "./Carrier";
 import { spectrumColor } from "./Cover";
 import SpinningCover from "./SpinningCover";
+import PlayButton from "./player/PlayButton";
 import { usePlayer } from "./player/PlayerProvider";
 
 function spineStyle(r: Year, system: CoverSystem, i: number): React.CSSProperties {
@@ -30,21 +31,39 @@ export default function HomeShelf({ years }: { years: Year[] }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => { if (ref.current) ref.current.scrollLeft = ref.current.scrollWidth; }, []);
   const playing = current?.year === cur.year;
+  const rel = isReleaseOn() ? getYear(RELEASE.year) : undefined;
 
   return (
     <div className="intro">
       <section className="wrap hero">
-        <div>
-          <h1 className="big">
-            <span className="ln"><span style={{ ["--d" as string]: "100" }}>One label.</span></span>
-            <span className="ln"><span style={{ ["--d" as string]: "260" }}>Not records.</span></span>
-          </h1>
-          <p className="hero-copy">
-            <b>Simpático Records doesn&apos;t release records. It builds an archive.</b> Every year since the early
-            eighties, one compilation: the songs that sounded best. First on tapes, then on CDs, now on Spotify. Still
-            doing it, every year. Pull one off the shelf.
-          </p>
-        </div>
+        {rel ? (
+          <div>
+            <p className="release-tag"><i aria-hidden="true" />New release · SR–{yy(rel.year)}</p>
+            <h1 className="big rel">
+              <span className="ln"><span style={{ ["--d" as string]: "100" }}>The best</span></span>
+              <span className="ln"><span style={{ ["--d" as string]: "260" }}>of {rel.year}.</span></span>
+            </h1>
+            <p className="hero-copy">
+              <b>Pressed.</b> {rel.songs} songs, {hm(totalSeconds(rel))}, in four sides: from {rel.tracks[0].title} to{" "}
+              {rel.tracks[rel.tracks.length - 1].title.replace(/ \(feat\..*$/, "")}. One label. Not records.
+            </p>
+            <PlayButton label={`Play ${rel.year}`} item={{ playlistId: rel.playlistId, title: `The best of ${rel.year}`, meta: `${rel.songs} songs · ${hm(totalSeconds(rel))}`, year: rel.year }} />
+            <Link className="ext first" href={`/collections/${yearSlug(rel.year)}`}>Liner notes →</Link>
+            <a className="ext" href={spotifyUrl(rel.playlistId)}>Open on Spotify ↗</a>
+          </div>
+        ) : (
+          <div>
+            <h1 className="big">
+              <span className="ln"><span style={{ ["--d" as string]: "100" }}>One label.</span></span>
+              <span className="ln"><span style={{ ["--d" as string]: "260" }}>Not records.</span></span>
+            </h1>
+            <p className="hero-copy">
+              <b>Simpático Records doesn&apos;t release records. It builds an archive.</b> Every year since the early
+              eighties, one compilation: the songs that sounded best. First on tapes, then on CDs, now on Spotify. Still
+              doing it, every year. Pull one off the shelf.
+            </p>
+          </div>
+        )}
         {tape ? (
           <Link className="hero-rec" href={`/tapes/${tape.slug}`} aria-label={`Open the ${kind(tape)} ${tape.title}`}>
             <Carrier key={tape.slug} x={tape} playing={!!tape.playlistId && current?.playlistId === tape.playlistId} />
@@ -69,7 +88,7 @@ export default function HomeShelf({ years }: { years: Year[] }) {
         ))}
         {asc.map((r, i) => (
           <Link key={r.year} href={`/collections/${yearSlug(r.year)}`}
-            className={`spine${current?.year === r.year ? " playing" : ""}${!tape && cur.year === r.year ? " cur" : ""}`}
+            className={`spine${rel?.year === r.year ? " new" : ""}${current?.year === r.year ? " playing" : ""}${!tape && cur.year === r.year ? " cur" : ""}`}
             style={spineStyle(r, COVER_SYSTEM, i + TAPES_SORTED.length)}
             aria-label={`The best of ${r.year}, ${r.songs} songs`}
             onMouseEnter={() => pick(r)} onFocus={() => pick(r)}>
