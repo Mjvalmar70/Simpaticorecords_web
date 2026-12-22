@@ -8,6 +8,7 @@ const NAV = [
   ["/moods", "Moods"],
   ["/styles", "Styles"],
   ["/tapes", "The Tapes"],
+  ["/merch", "Merch"],
   ["/about", "About"],
 ] as const;
 
