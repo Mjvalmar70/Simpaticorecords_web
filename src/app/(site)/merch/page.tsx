@@ -21,18 +21,18 @@ const FAMILIES: { title: string; spec: string; pieces: Piece[] }[] = [
     title: "Sweatshirts",
     spec: "Crewneck · heavy cotton · embroidered left chest",
     pieces: [
-      { name: "Signature", colour: "Heather grey · navy thread", detail: "The full signature, 90 mm", swatch: "#b9b8b3", ink: "#2a3750" },
-      { name: "S.", colour: "Washed indigo · cream and red thread", detail: "The initial with its dot, 38 mm", swatch: "#2b3448", ink: "#efe9dc" },
-      { name: "Mixtape", colour: "Washed charcoal · cream, black and red thread", detail: "The tape, 48 mm", swatch: "#3a3734", ink: "#efe9dc" },
+      { name: "Signature", colour: "Heather grey · navy thread", detail: "The full signature, 90 mm", photo: "/images/merch/sweat-signature.jpg", swatch: "#b9b8b3", ink: "#2a3750" },
+      { name: "S.", colour: "Washed indigo · cream and red thread", detail: "The initial with its dot, 38 mm", photo: "/images/merch/sweat-s.jpg", swatch: "#2b3448", ink: "#efe9dc" },
+      { name: "Mixtape", colour: "Washed charcoal · cream, black and red thread", detail: "The tape, 48 mm", photo: "/images/merch/sweat-mixtape.jpg", swatch: "#3a3734", ink: "#efe9dc" },
     ],
   },
   {
     title: "Tees",
     spec: "Boxy fit · heavy cotton · printed",
     pieces: [
-      { name: "Signature", colour: "Natural ecru · navy ink", detail: "The signature, centred, 270 mm", swatch: "#e9e3d6", ink: "#2a3750" },
-      { name: "Mixtape", colour: "Washed black · cream and red", detail: "Tape and name, left chest, 100 mm", swatch: "#262422", ink: "#efe9dc" },
-      { name: "One label.", colour: "Washed indigo · cream and red", detail: "The line, centred, 240 mm", swatch: "#34466a", ink: "#efe9dc" },
+      { name: "Signature", colour: "Natural ecru · navy ink", detail: "The signature, centred, 270 mm", photo: "/images/merch/tee-signature.jpg", swatch: "#e9e3d6", ink: "#2a3750" },
+      { name: "Mixtape", colour: "Washed black · cream and red", detail: "Tape and name, left chest, 100 mm", photo: "/images/merch/tee-mixtape.jpg", swatch: "#262422", ink: "#efe9dc" },
+      { name: "One label.", colour: "Washed indigo · cream and red", detail: "The line, centred, 240 mm", photo: "/images/merch/tee-one-label.jpg", swatch: "#34466a", ink: "#efe9dc" },
     ],
   },
 ];
@@ -63,7 +63,7 @@ export default function MerchPage() {
               <figure key={p.name} className="m-piece">
                 {p.photo ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.photo} alt={`${f.title.replace(/s$/, "")} ${p.name}: ${p.colour.toLowerCase()}`} width={640} height={800} loading="lazy" />
+                  <img src={p.photo} alt={`${f.title === "Tees" ? "Tee" : f.title.replace(/s$/, "")} ${p.name}: ${p.colour.toLowerCase()}`} width={640} height={800} loading="lazy" />
                 ) : (
                   <span className="m-swatch" style={{ ["--sw" as string]: p.swatch, ["--sw-ink" as string]: p.ink } as React.CSSProperties}>
                     <b>{p.name}</b><small>Photo soon</small>
